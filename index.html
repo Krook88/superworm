@@ -933,7 +933,7 @@ const fmt = n => round(n).toLocaleString('nl-NL');
 
 function newPlayer(x, y) { return { x, y, vx: 0, vy: 0, face: 1, on: null, gr: true, coy: 0, buf: 0, hp: 100, ammo: 80, inv: 1.2, ph: 0, aim: 0, cd: 0, fire: 0, whip: 0, hitSet: null, hook: null, glide: false, mega: 0, dead: 0, safe: [x, y], out: 0, idle: 0, combo: 0, comboT: 0, shield: 0, giant: 0, homing: 0, magnet: 0, flat: 0, sq: 0, sv: 0, ang: 0, turbo: 0, say: '', sayT: 0 }; }
 function startLevel(n, keep) {
-  L = build(n); chunks.clear(); gradB.clear(); gradL.clear(); setMood(L.th); sky = paintSky(L.th); layers = [0, 1, 2].map(d => paintLayer(L.th, d));
+  L = build(n); L.B = L.th.mode === 'swim' ? makeBait(L) : []; L.saved = 0; chunks.clear(); gradB.clear(); gradL.clear(); setMood(L.th); sky = paintSky(L.th); layers = [0, 1, 2].map(d => paintLayer(L.th, d));
   const old = pl; pl = newPlayer(120, gh(L, 120) - (L.th.mode ? 190 : 0)); if (keep && old) { pl.hp = max(60, old.hp); pl.ammo = max(60, old.ammo); } L.cp = [120, pl.y];
   shots = []; foes = []; parts = []; texts = []; corpses = []; gag = null; gagT = 9; boss = null; lockCam = false; run.level = n; spawnAll(); cape = Array.from({ length: 8 }, () => [pl.x, pl.y - 50, pl.x, pl.y - 50]);
   leaves = Array.from({ length: 70 }, () => ({ x: rand(1400), y: rand(560), s: rand(.4, 1.4), p: rand(6) })); cam.x = 0; cam.y = clamp(pl.y - 350, 40, 280);
@@ -1115,7 +1115,7 @@ function upWorld(dt) {
     if (k.k === 'ring') { add(250, k.x, k.y - 40); sfx.good(); burst(k.x, k.y, 20, ['#ffd23f', '#5ad0ff'], 260, { g: 0 }); return false; }
     if (k.k === 'gem') { if (!k.extra) L.gems++; add(50); sfx.gem(); burst(k.x, k.y, 6, '#ffe27a', 130, { g: 0 }); } else { k.k === 'hp' || k.k === 'ammo' ? sfx.eat() : sfx.power(); burst(k.x, k.y, 14, '#ffffff', 170, { g: 0 }); add(100); if (k.k === 'hp') { p.hp = min(100, p.hp + 35); say(k.x, k.y - 20, '+35 energie', '#ff8a8a'); } if (k.k === 'ammo') { p.ammo = min(150, p.ammo + 40); say(k.x, k.y - 20, '+40 slijm', '#a8ff5a'); } const P = { mega: ['mega', 10, 'Megaslijm!'], shield: ['shield', 3, 'Bubbelschild!'], giant: ['giant', 8, 'GROEIMEST!'], homing: ['homing', 12, 'Slimme slijm!'], magnet: ['magnet', 14, 'Muntmagneet!'] }[k.k]; if (P) { p[P[0]] = P[1]; say(k.x, k.y - 20, P[2], '#8be0ff'); p.sv = 5; if (k.k === 'giant') shake = 10; } } return false;
   });
-  for (const f of foes) upFoe(f, dt); foes = foes.filter(f => !f.dead); if (boss) upBoss(dt);
+  upBait(dt); for (const f of foes) upFoe(f, dt); foes = foes.filter(f => !f.dead); if (boss) upBoss(dt);
   if (L.arena && !L.bossDone && !boss && !p.dead && p.x > L.arena.x0 + 230) startBoss();
   corpses = corpses.filter(c => (c.l -= dt) > 0); for (const c of corpses) { c.vy += 1300 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.rot += c.vr * dt; }
   if (L.th.mode !== 'swim' && !L.th.dark) { gagT -= dt; if (gagT < 0 && !gag && !boss) gag = { x: cam.x + W + 80, y: cam.y + rand(120, 230), s: 0 }; if (gag) { gag.s += dt; gag.x -= (L.th.mode ? -60 : 75) * dt; if (gag.hit) { gag.vy = (gag.vy || -200) + 900 * dt; gag.y += gag.vy * dt; } else for (const s of shots) if (s.f && hypot(s.x - gag.x, s.y - gag.y) < 48) { gag.hit = 1; s.l = 0; add(1000, gag.x, gag.y - 60); say(gag.x, gag.y - 90, 'Hé, mijn ballon!', '#fff3dc'); sfx.raspberry(); } if (gag.x < cam.x - 120 || gag.y > cam.y + 700) { gag = null; gagT = 22; } } }
@@ -1148,7 +1148,7 @@ const STORY = [
   [['D', 'Diep onder de tuin hangt de Gouden Druppel. Zolang hij glanst, valt er regen en blijft de aarde lekker vochtig.'], ['B', 'Maar nu is hij van mij! Ik breek hem in vijf stukken, dan vindt niemand hem ooit terug. Muhaha! Uche, uche.', 'op', 'grot'], ['K', 'Superworm, help! Baron Mol heeft de Gouden Druppel gestolen!', 'op'], ['S', 'Rustig maar, Kees. Mijn cape is gestreken en mijn slijmblaster is geladen. Waar is hij heen?', 'blaster'], ['K', 'Hierheen, de schroothoop op! Doe je voorzichtig?'], ['S', 'Voorzichtig? Ik ben Superworm!', 'flex']],
   [['S', 'Op de schroothoop lag geen druppel. Wel een hoop boze kevers.'], ['K', 'De baron is dwars door mijn moestuin gevlucht. Kijk uit voor de slakken, want die schieten.'], ['S', 'Sinds wanneer schieten slakken?', 'hurt'], ['K', 'Sinds ik ze een kanon heb gegeven. Het leek me handig tegen het onkruid.']],
   [['K', 'In de Kristalgrot ligt het eerste stuk van de druppel. Koning Kwaak gebruikt het als nachtlampje.'], ['kingfrog', 'Kwaak! Blijf van mijn lampje af. Ik ben bang in het donker.'], ['S', 'Sorry, majesteit. Lampje uit, het is bedtijd.', 'flex']],
-  [['S', 'Eén stuk binnen, nog vier te gaan.'], ['K', 'Het tweede stuk ligt op de bodem van de vijver, bij Bolle Bert. Hier, zet deze snorkel op.'], ['S', 'Ik ben een worm, Kees. Ik adem door mijn huid.'], ['K', 'Dat weet ik. Maar hij staat je zo leuk.']],
+  [['S', 'Eén stuk binnen, nog vier te gaan.'], ['K', 'Het tweede stuk ligt op de bodem van de vijver, bij Bolle Bert. Hier, zet deze snorkel op.'], ['S', 'Ik ben een worm, Kees. Ik adem door mijn huid.'], ['K', 'Dat weet ik. Maar hij staat je zo leuk. En let op: er wordt gevist, met jouw neefjes als aas!', 'op'], ['S', 'Mijn neefjes aan een haakje? Die haal ik er allemaal af!', 'flex']],
   [['puffer', 'Pffffrrrt...', '', 'straal'], ['S', 'Dat is stuk twee. En nu ruik ik de hele week naar vis.', 'hurt'], ['K', 'Dan kun je mooi uitwaaien in de koelkast. De baron heeft daar een kaart verstopt, achter de melk.']],
   [['K', 'Volgens de kaart ligt stuk drie boven op de Kraaienkliffen, bij Koning Kraa. Ik heb een jetpack voor je gebouwd van colaflessen en pepermunt.'], ['S', 'Is dat veilig?'], ['K', 'Nee. Maar wel heel snel.']],
   [['S', 'Drie stukken! Mag ik nu weer met beide laarzen op de grond?'], ['K', 'Ja hoor. De kortste weg loopt over het kerkhof. Daar is echt niets engs aan.'], ['S', 'Waarom klappertand je dan?', 'hurt']],
@@ -1301,6 +1301,41 @@ function water() { // lichtbanen en diepte
   for (let i = 0; i < 9; i++) { const x = ((i * 190 - cam.x * .5 + sin(time * .5 + i) * 40) % (W + 400) + W + 400) % (W + 400) - 200, w = 24 + sin(time * .8 + i * 2) * 14, a = .09 + .05 * sin(time * 1.1 + i * 1.7), F = g.createLinearGradient(0, 0, 0, 470); F.addColorStop(0, `rgba(190,255,245,${a})`); F.addColorStop(1, 'rgba(190,255,245,0)'); g.fillStyle = F; g.beginPath(); g.moveTo(x, -5); g.lineTo(x + w, -5); g.lineTo(x + w * 2.6 - 130, 480); g.lineTo(x - 130 - w, 480); g.fill(); }
   g.globalCompositeOperation = 'source-over'; const y = 62 - cam.y; if (y > -20) { const S = g.createLinearGradient(0, 0, 0, y + 14); S.addColorStop(0, '#d8fff8'); S.addColorStop(1, '#8af0ee44'); g.fillStyle = S; g.beginPath(); g.moveTo(0, -5); for (let x = 0; x <= W + 10; x += 10) g.lineTo(x, y + sin((x + cam.x) * .03 + time * 2) * 5 + sin((x + cam.x) * .013 - time) * 5); g.lineTo(W + 10, -5); g.fill(); }
 }
+/* Vishaakjes in De Vijver: aan elk haakje spartelt een neefje van Sjaak. st: hang, vrij (neefje zwemt weg), beet (vis gevangen) */
+const SOS = ['Help!', 'Ik ben geen aas!', 'Het kriebelt!', 'Oom Sjaak!', 'Haal me hier af!'], THX = ['Bedankt, oom Sjaak!', 'Vrij!', 'Eindelijk!', 'Mijn held!'];
+function makeBait(l) { // eigen willekeur, zodat de rest van het level gelijk blijft
+  const R = rng(4711), B = [], end = (l.arena ? l.arena.x0 : l.w) - 260, n = 9; for (let i = 0; i < n; i++) for (let k = 0; k < 14; k++) { const x = lerp(620, end, (i + .15 + R() * .7) / n), y = lerp(190, min(gh(l, x), gh(l, x - 50), gh(l, x + 50)) - 120, R()); if (y < 180 || l.E.some(e => e.t === 'mine' && hypot(e.x - x, e.y - y) < 130)) continue; B.push({ x, y, x0: x, y0: y, s: R() * 9, v: i % 3, st: 'hang', c: 0, say: 0 }); break; } return B;
+}
+function baitHat(v) { if (v === 0) { El(-3, -14, 0, 15, 2.2, 15, '#f2b41c', RUB, 1, -.1); El(-3, -17, 0, 10, 8, 10, '#f2b41c', RUB, 2, -.1); } else if (v === 1) { for (const z of [-1, 1]) Li(1, 15, 9, 1 + z * 8, 15 - z * 1.5, 10, 2, 4.4, '#2f7fd0', RUB, .6); Ba(1, 15, 10, 2.6, '#1f5aa8', RUB, .4); } else { Li(-7, -15, 0, -9, -24, 0, 2, 1, '#e0529a', RUB, .5); for (const z of [-1, 1]) El(-7, -19, z * 6, 3.4, 4.6, 5.6, '#e0529a', RUB, 1); } }
+const baitModel = (p, v) => () => { // haak met neefje eroverheen
+  const a = p * TAU, M = '#c8d2e0'; To(0, -47, 0, 3.6, 1.3, M, MET, .2); Li(0, -43, 0, 0, 16, 0, 2, 2, M, MET, .3); for (let i = 0; i < 7; i++) { const A = i / 7 * PI, B = (i + 1) / 7 * PI; Li(13 - cos(A) * 13, 16 + sin(A) * 15, 0, 13 - cos(B) * 13, 16 + sin(B) * 15, 0, 2, 2, M, MET, .3); } Li(26, 16, 0, 27, 3, 0, 2, .5, M, MET, .3); Li(27, 5, 0, 21, 11, 0, 1.2, .4, M, MET, .3);
+  const hx = 34 + sin(a) * 2.5, hy = -2 + cos(a) * 2; wormTube(k => [lerp(-34, hx, k) + sin(a + k * 5) * 2, 26 + sin(k * PI) * 9 + (k < .35 ? sin(a * 2 + k * 9) * 10 * (1 - k * 2.8) : 0) - max(0, k - .6) * 2.5 * (26 - hy), 5], 9, 5, 8);
+  at(hx, hy, -.12 + sin(a * 2) * .1, () => { wormHead({ aim: -.3 }, sin(a * 2) > -.3); baitHat(v); });
+};
+const freeModel = (p, v) => () => { const a = p * TAU; wormTube(k => [-52 + k * 52, sin(a - k * 6) * 9 * (1 - k * .8), 0], 9, 4, 8); at(0, 0, 0, () => { wormHead({}, 1); baitHat(v); }); };
+function saveBait(b) { // neefje los: de haak gaat omhoog, hij zwemt weg
+  b.c = 0; b.fx = b.x; b.fy = b.y; L.saved++; sfx.good(); burst(b.x, b.y, 18, ['#d8faff', '#ffd23f', '#ffffff'], 230, { g: -90 }); add(300); say(b.x, b.y - 92, `Gered! ${L.saved}/${L.B.length}`, '#8be0ff'); say(b.x, b.y - 68, b.st === 'beet' ? '+500' : '+300');
+  if (L.saved === L.B.length) { add(3000); say(b.x, b.y - 122, 'Hele familie gered! +3000', '#ffd23f'); sfx.power(); }
+}
+function upBait(dt) {
+  const p = pl; for (const b of L.B) {
+    b.c += dt; if (b.st === 'hang') {
+      b.x = b.x0 + sin(time * .8 + b.s) * 12; b.y = b.y0 + sin(time * 1.1 + b.s * 2) * 16; b.say -= dt; const d = hypot(p.x - b.x, p.y - 42 - b.y); if (d > W) continue;
+      if (b.say < -2.5 && d < 380 && !p.dead) { b.say = 1.6; b.n = (b.n ?? floor(b.s)) + 1; b.q = SOS[b.n % SOS.length]; voice('S', 3, .45, 1.6); }
+      const w = p.whip > 0 && abs(b.y - p.y + 46) < 46 && (b.x - p.x) * p.face > 0 && abs(b.x - p.x) < 140; let sh = null; for (const q of shots) if (q.f && q.l > 0 && hypot(q.x - b.x, q.y - b.y - 12) < 40) sh = q;
+      if (!p.dead && (d < 58 || w || sh)) { if (sh) sh.l = 0; b.st = 'vrij'; b.q = THX[floor(b.s) % THX.length]; saveBait(b); continue; }
+      for (const f of foes) if (f.t === 'fish' && !f.dead && hypot(f.x + (f.face || 1) * 18 - b.x, f.y - 20 - b.y) < 40) { f.dead = true; b.st = 'beet'; b.c = 0; b.f = { ...f, dead: 0 }; b.q = 'Beet! Zoek de volgende sukkel!'; run.score += 200; saveBait(b); sfx.bounce(); burst(b.x, b.y, 22, '#d8faff', 280, { g: -160 }); break; }
+    } else { const up = max(0, b.c - .25); if (b.y > -700) b.y -= up * up * 1500 * dt + (b.c < .25 ? -60 * dt : 0); if (b.st === 'beet') { if (b.c < 1 && Math.random() < .5) burst(b.x, b.y + 20, 1, '#d8faff', 90, { g: -200 }); } if (b.c < 5) { b.fx += (60 + b.c * 75) * dt; b.fy -= sin(b.c * 2.4) * 46 * dt; if (b.fy > gh(L, b.fx) - 24) b.fy = gh(L, b.fx) - 24; } }
+  }
+}
+function drawBait() {
+  for (const b of L.B) { if (!vis(b.x, 260) && !(b.st !== 'hang' && vis(b.fx))) continue; const i = floor((time * (b.st === 'hang' ? 1.1 : 2) + b.s) % 1 * 8), sc = .95;
+    if (b.y > -640) { g.strokeStyle = '#eafcff'; g.globalAlpha = .8; g.lineWidth = 2.2; g.beginPath(); g.moveTo(b.x0, -400); g.quadraticCurveTo(b.x0 + (b.st === 'hang' ? sin(time * .7 + b.s) * 10 : 0), lerp(-400, b.y, .6), b.x, b.y - 47); g.stroke(); g.globalAlpha = 1;
+      if (b.st === 'hang') item('BA' + b.v + i, baitModel(i / 8, b.v), b.x, b.y, sc, .45, .08); else item('BH', () => { const M = '#c8d2e0'; To(0, -47, 0, 3.6, 1.3, M, MET, .2); Li(0, -43, 0, 0, 16, 0, 2, 2, M, MET, .3); for (let q = 0; q < 7; q++) { const A = q / 7 * PI, B = (q + 1) / 7 * PI; Li(13 - cos(A) * 13, 16 + sin(A) * 15, 0, 13 - cos(B) * 13, 16 + sin(B) * 15, 0, 2, 2, M, MET, .3); } Li(26, 16, 0, 27, 3, 0, 2, .5, M, MET, .3); }, b.x, b.y, sc, .45, .08);
+      if (b.st === 'beet') { g.save(); g.translate(b.x + 12, b.y + 52); g.rotate(-PI / 2 + sin(time * 30) * .22); g.translate(-20, 20); blit(body(b.f)[0]); g.restore(); } }
+    if (b.st !== 'hang' && b.c < 5) item('BF' + b.v + i, freeModel(i / 8, b.v), b.fx, b.fy, sc, .5, .08); }
+}
+function baitTalk() { for (const b of L.B) { if (b.st === 'hang' && b.say > 0 && vis(b.x, -20)) balloon(b.q, b.x + 30, b.y - 48); else if (b.st !== 'hang' && b.c > .5 && b.c < 2.8 && vis(b.fx, -20)) balloon(b.q, b.fx, b.fy - 46); } }
 function render() {
   const sh = calm ? 0 : shake, ox = sh ? rand(-sh, sh) * .6 : 0, oy = sh ? rand(-sh, sh) * .6 : 0; g = main; cam.y -= LFT; g.setTransform(scale, 0, 0, scale, 0, 0);
   const sw = W * 540 / VH; g.drawImage(sky, (1300 - sw) / 2, 0, sw, 540, 0, 0, W, VH);
@@ -1312,9 +1347,10 @@ function render() {
   for (const f of foes) if (f.t === 'mole' && !f.fix && vis(f.x)) sprite(f);
   const a = floor(cam.x / CW), b = floor((cam.x + W) / CW); for (let i = max(0, a); i <= b; i++) g.drawImage(getChunk(i), i * CW, CT, CW, CH);
   for (const z of L.Z) if (z.k !== 'jet' && vis(z.x)) drawHazard(z); drawExit(); for (const k of L.K) if (vis(k.x)) drawPickup(k);
+  drawBait();
   for (const f of foes) if (f.t !== 'mole' && vis(f.x)) { shadow(f.x, f.y, 26); sprite(f); } if (boss && !(boss.dead && (time * 20 | 0) % 2)) { shadow(boss.x, boss.y, 90); if (boss.t === 'ufo' && boss.st === 'beam') { const a = boss.c1 < 1.5 ? .75 : .2, G = g.createLinearGradient(boss.x - 62, 0, boss.x + 62, 0); G.addColorStop(0, '#7affa000'); G.addColorStop(.5, '#eafff0'); G.addColorStop(1, '#7affa000'); g.globalAlpha = a + sin(time * 40) * .1; g.fillStyle = G; g.beginPath(); g.moveTo(boss.x - 20, boss.y - 14); g.lineTo(boss.x + 20, boss.y - 14); g.lineTo(boss.x + 62, 700); g.lineTo(boss.x - 62, 700); g.fill(); g.globalAlpha = 1; } sprite(boss); } for (const c of corpses) sprite(c);
   for (const f of foes) if (f.t === 'mole' && f.fix && vis(f.x)) sprite(f);
-  if (state !== 'title' && state !== 'story') { if (!pl.dead) shadow(pl.x, pl.y, pl.giant > 0 ? 40 : 26); drawPlayer(); } for (const s of shots) drawShot(s);
+  if (state !== 'title' && state !== 'story') { if (!pl.dead) shadow(pl.x, pl.y, pl.giant > 0 ? 40 : 26); drawPlayer(); } for (const s of shots) drawShot(s); baitTalk();
   for (const q of parts) if (q.gl) glow(q.x, q.y, q.r * (1.5 - q.l * .5), q.c, q.l); else { g.globalAlpha = min(1, q.l * 1.6); ball(q.x, q.y, q.r * min(1, q.l + .3), q.r * min(1, q.l + .3), q.c, 0, 0); g.globalAlpha = 1; }
   g.restore(); if (L.th.mode === 'swim') water(); darkness(); weather(true);
   g.save(); g.translate(-cam.x, -cam.y); g.textAlign = 'center'; for (const s of texts) { g.globalAlpha = min(1, s.l * 2); txt(s.s, s.x, s.y, 19, s.c); } g.restore(); g.globalAlpha = 1;
