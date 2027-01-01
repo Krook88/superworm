@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Superworm Sjaak</title>
 <meta name="claude:search" content="Humoristisch platformspel in de stijl van cartooneske run-and-gun platformers uit de jaren 90, met 3D-gerenderde figuren. Je speelt Sjaak, een regenworm in een superpak, en rent, zwemt en vliegt door 10 levels met 5 eindbazen, power-ups en een verhaal over de Gouden Druppel. Drie levens, geen opslaan, wel een highscorelijst. Werkt met toetsenbord, gamepad en touch.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <script>if (navigator.standalone || matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches) document.querySelector('meta[name=viewport]').content += ',viewport-fit=cover'; // alleen als app: ook achter de statusbalk tekenen</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +16,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Barlow+Semi+Condensed:wght@500;700&display=swap">
 <style>
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:none}
+.screen,.screen *{touch-action:pan-y}
 :root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
 #safe{position:fixed;visibility:hidden;padding:var(--st) var(--sr) var(--sb) var(--sl)}
 html,body{height:100%}
@@ -1300,6 +1301,13 @@ const press = (k, on) => { if (on && !keys[k]) pressed[k] = true; keys[k] = on; 
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey) return; if (e.code === 'KeyM' && !e.repeat) mute(); if ((e.code === 'KeyP' || e.code === 'Escape') && !e.repeat) { if (state === 'play') pause(true); else pause(false); } if (state === 'play' && map[e.code]) { e.preventDefault(); if (!e.repeat) press(map[e.code], true); } });
 addEventListener('keyup', e => { if (map[e.code]) keys[map[e.code]] = false; }); addEventListener('blur', () => { clearKeys(); pause(true); }); document.addEventListener('visibilitychange', () => document.hidden && pause(true)); addEventListener('contextmenu', e => touchy && e.preventDefault());
 if (touchy) document.body.classList.add('touch');
+{ // nooit inzoomen: niet met twee vingers, niet met dubbel tikken
+  const no = e => e.cancelable && e.preventDefault(), opt = { passive: false }; for (const t of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) document.addEventListener(t, no, opt);
+  document.addEventListener('touchstart', e => { if (e.touches.length > 1 || !e.target.closest('.screen,#tools')) no(e); }, opt);
+  document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !e.target.closest('.screen')) no(e); }, opt);
+  // en mocht het toch gebeuren: meteen terug naar normaal
+  const v = window.visualViewport, m = document.querySelector('meta[name=viewport]'); let busy = 0; v && v.addEventListener('resize', () => { if (v.scale < 1.02 || busy) return; busy = 1; const c = m.content; m.content = c.replace('initial-scale=1,', 'initial-scale=1,minimum-scale=1,'); setTimeout(() => { m.content = c; scrollTo(0, 0); resize(); busy = 0; }, 120); });
+}
 const buzz = () => { try { navigator.vibrate && navigator.vibrate(8); } catch { } };
 $('abc').querySelectorAll('button').forEach(b => { const k = b.dataset.k, up = () => { keys[k] = false; b.classList.remove('dn'); }; b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('dn'); buzz(); if (state === 'play') press(k, true); }); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up); });
 { // richtingkruis: je duim mag doorschuiven, schuin drukken geeft twee richtingen
