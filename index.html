@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Superworm Sjaak</title>
 <meta name="claude:search" content="Humoristisch platformspel in de stijl van cartooneske run-and-gun platformers uit de jaren 90, met 3D-gerenderde figuren. Je speelt Sjaak, een regenworm in een superpak, en rent, zwemt en vliegt door 10 levels met 5 eindbazen, power-ups en een verhaal over de Gouden Druppel. Drie levens, geen opslaan, wel een highscorelijst. Werkt met toetsenbord, gamepad en touch.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Barlow+Semi+Condensed:wght@500;700&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -75,7 +75,7 @@ input{font-size:20px;font-weight:700;width:210px;min-height:52px;text-align:cent
     <h1>Superworm<br>Sjaak</h1>
     <div class="row"><button class="btn" id="bStart">Start</button><button class="btn alt" id="bHelp">Besturing</button></div>
     <div class="box"><b class="h">Highscores</b><ol id="hs1"></ol></div>
-    <div class="box">Baron Mol heeft de Gouden Druppel gestolen. 10 levels, 5 eindbazen, 3 levens. Opslaan kan niet.</div>
+    <div class="box">Baron Mol heeft de Gouden Druppel gestolen. Haal hem terug in 10 levels, met 5 eindbazen en maar 3 levens. Tussendoor opslaan kan niet.</div>
   </div>
 
   <div class="screen" id="story">
@@ -86,17 +86,17 @@ input{font-size:20px;font-weight:700;width:210px;min-height:52px;text-align:cent
   <div class="screen dim" id="help">
     <h2>Besturing</h2>
     <div class="box keys t">
-      <span><kbd>A</kbd></span><span>Springen. Vasthouden is zweven. In water en lucht: turbo</span>
-      <span><kbd>B</kbd></span><span>Slijmblaster, vasthouden blijft schieten</span>
-      <span><kbd>C</kbd></span><span>Wormzweep. Slaat kogels weg en grijpt haken</span>
+      <span><kbd>A</kbd></span><span>Springen. Houd vast om te zweven. Onder water en in de lucht geeft dit turbo.</span>
+      <span><kbd>B</kbd></span><span>Schieten met de slijmblaster. Houd vast om door te schieten.</span>
+      <span><kbd>C</kbd></span><span>Wormzweep. Slaat kogels weg en pakt haken vast.</span>
       <span><kbd>II</kbd></span><span>Pauze, rechtsboven</span>
     </div>
     <div class="box keys p">
       <span><kbd>←</kbd> <kbd>→</kbd></span><span>Lopen, zwemmen, vliegen (of A en D)</span>
       <span><kbd>↑</kbd></span><span>Omhoog richten of sturen (of W)</span>
-      <span><kbd>Spatie</kbd></span><span>Springen. Vasthouden is zweven. In water en lucht: turbo</span>
-      <span><kbd>X</kbd></span><span>Slijmblaster (of J)</span>
-      <span><kbd>C</kbd></span><span>Wormzweep (of K). Slaat kogels weg en grijpt haken</span>
+      <span><kbd>Spatie</kbd></span><span>Springen. Houd vast om te zweven. Onder water en in de lucht geeft dit turbo.</span>
+      <span><kbd>X</kbd></span><span>Schieten met de slijmblaster (of J)</span>
+      <span><kbd>C</kbd></span><span>Wormzweep (of K). Slaat kogels weg en pakt haken vast.</span>
       <span><kbd>↓</kbd> <kbd>Spatie</kbd></span><span>Door een platform zakken</span>
       <span><kbd>P</kbd> <kbd>M</kbd></span><span>Pauze en geluid</span>
     </div>
@@ -105,7 +105,7 @@ input{font-size:20px;font-weight:700;width:210px;min-height:52px;text-align:cent
 
   <div class="screen dim" id="pause">
     <h2>Pauze</h2>
-    <p>Stoppen betekent opnieuw beginnen bij level 1.</p>
+    <p>Als je stopt, begin je de volgende keer weer bij level 1.</p>
     <div class="row"><button class="btn" id="bResume">Verder</button><button class="btn alt" id="bQuit">Stoppen</button></div>
   </div>
 
@@ -532,15 +532,15 @@ function gearDive() { // duikbril en snorkel, op het hoofd
 const T = (n, hint, o) => ({ n, hint, grav: 1900, dark: 0, ice: 0, ...o });
 const levels = [
   T('De Schroothoop', 'Houd springen vast om te zweven.', { sky: ['#3a2350', '#c4553d', '#ffb35a'], skyk: 10, sun: [.68, .6, 30, '#ffc070'], fog: '#d8825a', soil: '#8a5a3c', deep: '#2c1518', top: 'rust', tc: '#b8804a', tex: 'scrap', tk: 0, liq: '#86b52a', wx: 'dust', ridge: 'hill', d: ['tires', 'car', 'fridge', 'pylon'], walk: 'beetle', fly: 'crow', segs: 'ffgSPhGbaPTfgh', bpm: 112, key: 0 }),
-  T('De Moestuin', 'Spring bovenop vijanden. Dat vinden ze vreselijk.', { sky: ['#1f6fb8', '#6fb8e0', '#e8ecd0'], skyk: 10, sun: [.3, .2, 24, '#fff0c0'], fog: '#a8cfc0', soil: '#7a4a2c', deep: '#2a1510', top: 'grass', tc: '#5a9a28', tex: 'dirt', tk: 0, liq: '#4f97c4', wx: 'pollen', ridge: 'green', d: ['cabbage', 'carrot', 'sunflower', 'tomato'], walk: 'snail', fly: 'fly', segs: 'fhsgaPkbShPctTG', bpm: 124, key: 5 }),
+  T('De Moestuin', 'Spring boven op je vijanden. Dat vinden ze vreselijk.', { sky: ['#1f6fb8', '#6fb8e0', '#e8ecd0'], skyk: 10, sun: [.3, .2, 24, '#fff0c0'], fog: '#a8cfc0', soil: '#7a4a2c', deep: '#2a1510', top: 'grass', tc: '#5a9a28', tex: 'dirt', tk: 0, liq: '#4f97c4', wx: 'pollen', ridge: 'green', d: ['cabbage', 'carrot', 'sunflower', 'tomato'], walk: 'snail', fly: 'fly', segs: 'fhsgaPkbShPctTG', bpm: 124, key: 5 }),
   T('De Kristalgrot', 'Koning Kwaak wacht aan het einde.', { sky: ['#150d28', '#35204a', '#6a3a6a'], skyk: 'cave', fog: '#4a2c5c', soil: '#6e4e68', deep: '#180c1e', top: 'rust', tc: '#8a6a86', tex: 'rock', tk: 1, liq: '#36c8e8', wx: 'sparkle', ridge: 'cave', dark: .5, d: ['crystal', 'stalag', 'shroom', 'stalag'], walk: 'beetle', fly: 'fly', segs: 'fciPmgtsPGkSbPB', boss: 'kingfrog', bossN: 'Koning Kwaak', bpm: 98, key: 1 }),
-  T('De Vijver', 'Zwem met de pijltjes. Springen is een turboslag.', { mode: 'swim', sky: ['#3fb0c8', '#14688c', '#08344c'], skyk: 'water', fog: '#1d7390', soil: '#9a8a62', deep: '#16262c', top: 'dust', tc: '#c2ae78', tex: 'dirt', tk: 0, liq: '#3f8ec8', wx: 'bubble', ridge: 'hill', d: ['weed', 'coral', 'boot', 'rock'], walk: 'snail', fly: 'fish', boss: 'puffer', bossN: 'Bolle Bert', bpm: 96, key: 4 }),
-  T('De Koelkast', 'IJs remt niet. Jij dus ook niet.', { sky: ['#7fb9da', '#c3e4f0', '#f4fbff'], skyk: 'shelf', fog: '#c4e2f0', soil: '#8ac4e4', deep: '#1f4a7a', top: 'snow', tc: '#f6fcff', tex: 'ice', tk: 3, liq: '#3f8ec8', wx: 'snow', ridge: 'shelf', ice: 1, d: ['cubes', 'milk', 'lolly', 'cubes'], walk: 'snail', fly: 'fly', segs: 'fhSgiPcsGiPmkSaPTg', bpm: 118, key: 4 }),
+  T('De Vijver', 'Zwem met de pijltjes. Met springen geef je een turboslag.', { mode: 'swim', sky: ['#3fb0c8', '#14688c', '#08344c'], skyk: 'water', fog: '#1d7390', soil: '#9a8a62', deep: '#16262c', top: 'dust', tc: '#c2ae78', tex: 'dirt', tk: 0, liq: '#3f8ec8', wx: 'bubble', ridge: 'hill', d: ['weed', 'coral', 'boot', 'rock'], walk: 'snail', fly: 'fish', boss: 'puffer', bossN: 'Bolle Bert', bpm: 96, key: 4 }),
+  T('De Koelkast', 'Op ijs kun je niet remmen. Veel plezier.', { sky: ['#7fb9da', '#c3e4f0', '#f4fbff'], skyk: 'shelf', fog: '#c4e2f0', soil: '#8ac4e4', deep: '#1f4a7a', top: 'snow', tc: '#f6fcff', tex: 'ice', tk: 3, liq: '#3f8ec8', wx: 'snow', ridge: 'shelf', ice: 1, d: ['cubes', 'milk', 'lolly', 'cubes'], walk: 'snail', fly: 'fly', segs: 'fhSgiPcsGiPmkSaPTg', bpm: 118, key: 4 }),
   T('De Kraaienkliffen', 'Je jetpack draait op cola en pepermunt.', { mode: 'fly', gad: 'jet', sky: ['#1c4674', '#6fa4c4', '#f4d0a4'], skyk: 10, sun: [.6, .42, 24, '#ffe4b8'], fog: '#a4b8c4', soil: '#84685c', deep: '#2c1c20', top: 'grass', tc: '#8f9434', tex: 'rock', tk: 1, liq: '#c9d6da', wx: 'leaves', ridge: 'peak', d: ['deadtree', 'nest', 'rock', 'deadtree'], walk: 'mole', fly: 'crow', boss: 'kingcrow', bossN: 'Koning Kraa', bpm: 138, key: 7 }),
   T('Het Kerkhof', 'Spoken gaan dwars door alles heen.', { sky: ['#0a1444', '#1c3a86', '#5a7ab8'], skyk: 11, sun: [.66, .26, 42, '#f4ecc8'], fog: '#34487c', soil: '#5a4840', deep: '#120e16', top: 'grass', tc: '#48643c', tex: 'grave', tk: 0, liq: '#5a8a58', wx: 'mist', ridge: 'hill', dark: .42, d: ['tomb', 'deadtree', 'pumpkin', 'fence'], walk: 'frog', fly: 'ghost', segs: 'faStcPkGhiaPmTSjPcGta', bpm: 92, key: 3 }),
-  T('De Barbecue', 'Niet aankoeken.', { sky: ['#1c0810', '#8a2418', '#ff8a2c'], skyk: 10, sun: [.5, .7, 40, '#ff9a3a'], fog: '#8a2c1c', soil: '#4b3a3c', deep: '#120608', top: 'ash', tc: '#7c6e6a', tex: 'coal', tk: 4, liq: '#ff6a14', wx: 'ember', ridge: 'volcano', dark: .15, d: ['coals', 'sausage', 'grill', 'coals'], walk: 'beetle', fly: 'crow', segs: 'jfcSPGjtmPkiajPcTg', bpm: 136, key: 2 }),
-  T('Station Regenboog', 'De raket-wc. Doortrekken is gas geven.', { mode: 'fly', gad: 'wc', sky: ['#05061a', '#10123a', '#2c1f5c'], skyk: 12, sun: [.72, .3, 74, '#8fb0ff'], fog: '#2e2c66', soil: '#9a9cb0', deep: '#1c1c30', top: 'dust', tc: '#b4b6c8', tex: 'moon', tk: 5, liq: '#7a4cff', wx: 'stars', ridge: 'peak', d: ['rocket', 'dome', 'dish', 'rock'], walk: 'mole', fly: 'fly', boss: 'ufo', bossN: 'Het Moederschip', bpm: 128, key: 6 }),
-  T('Paleis van Baron Mol', 'De laatste graver. Maak hem af.', { sky: ['#1e0d28', '#4f2048', '#a03c4c'], skyk: 'hall', fog: '#54264a', soil: '#7c5c74', deep: '#1c0e22', top: 'carpet', tc: '#a81c2c', tex: 'brick', tk: 2, liq: '#ff4a2c', wx: 'ember', ridge: 'hall', dark: .3, d: ['pillar', 'torch', 'statue', 'pillar'], walk: 'snail', fly: 'ghost', segs: 'jtcSPGmiaPkTjcPsSGtPB', boss: 'baron', bossN: 'Baron Mol', bpm: 140, key: 0 })
+  T('De Barbecue', 'Blijf bewegen, anders brand je aan.', { sky: ['#1c0810', '#8a2418', '#ff8a2c'], skyk: 10, sun: [.5, .7, 40, '#ff9a3a'], fog: '#8a2c1c', soil: '#4b3a3c', deep: '#120608', top: 'ash', tc: '#7c6e6a', tex: 'coal', tk: 4, liq: '#ff6a14', wx: 'ember', ridge: 'volcano', dark: .15, d: ['coals', 'sausage', 'grill', 'coals'], walk: 'beetle', fly: 'crow', segs: 'jfcSPGjtmPkiajPcTg', bpm: 136, key: 2 }),
+  T('Station Regenboog', 'Je vliegt op een wc. Doortrekken is gas geven.', { mode: 'fly', gad: 'wc', sky: ['#05061a', '#10123a', '#2c1f5c'], skyk: 12, sun: [.72, .3, 74, '#8fb0ff'], fog: '#2e2c66', soil: '#9a9cb0', deep: '#1c1c30', top: 'dust', tc: '#b4b6c8', tex: 'moon', tk: 5, liq: '#7a4cff', wx: 'stars', ridge: 'peak', d: ['rocket', 'dome', 'dish', 'rock'], walk: 'mole', fly: 'fly', boss: 'ufo', bossN: 'Het Moederschip', bpm: 128, key: 6 }),
+  T('Paleis van Baron Mol', 'Versla de baron en pak het laatste stuk.', { sky: ['#1e0d28', '#4f2048', '#a03c4c'], skyk: 'hall', fog: '#54264a', soil: '#7c5c74', deep: '#1c0e22', top: 'carpet', tc: '#a81c2c', tex: 'brick', tk: 2, liq: '#ff4a2c', wx: 'ember', ridge: 'hall', dark: .3, d: ['pillar', 'torch', 'statue', 'pillar'], walk: 'snail', fly: 'ghost', segs: 'jtcSPGmiaPkTjcPsSGtPB', boss: 'baron', bossN: 'Baron Mol', bpm: 140, key: 0 })
 ];
 const POW = ['mega', 'shield', 'giant', 'homing', 'magnet'];
 const PIT = 2000, DEATH = 725, LIQ = 700;
@@ -676,26 +676,53 @@ function surface(th, r) {
 }
 function getChunk(i) { let c = chunks.get(i); if (c) chunks.delete(i); else { c = paintChunk(i); if (chunks.size > 6) chunks.delete(chunks.keys().next().value); } chunks.set(i, c); return c; }
 /* ========== 8. Geluid en muziek (volledig gesynthetiseerd) ========== */
-let AC, master, mus, nbuf, muted = false, step16 = 0, nextT = 0;
-function audioOn() {
-  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; } master = AC.createGain(); master.gain.value = muted ? 0 : .5; master.connect(AC.destination); mus = AC.createGain(); mus.gain.value = .32; mus.connect(master); nbuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-  if (AC.state === 'suspended') AC.resume();
+let AC, master, mus, nbuf, muted = false, step16 = 0, nextT = 0, hush = null; const VOL = 1.25;
+function audioOn() { // bij elke tik of toets: telefoons zetten het geluid pas na een aanraking aan en soms tussendoor weer uit
+  if (!AC) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { } // iPhone: ook hoorbaar met de stilteknop aan
+    try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
+    const lim = AC.createDynamicsCompressor(); lim.threshold.value = -14; lim.ratio.value = 8; lim.attack.value = .003; lim.release.value = .15; lim.connect(AC.destination);
+    master = AC.createGain(); master.gain.value = muted ? 0 : VOL; master.connect(lim); mus = AC.createGain(); mus.gain.value = .24; mus.connect(master);
+    nbuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    if (!navigator.audioSession && /iP(hone|ad|od)/.test(navigator.userAgent)) { hush = new Audio('data:audio/wav;base64,UklGRiQIAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAI' + 'AACA'.slice(0, 2) + 'gICA'.repeat(682)); hush.loop = true; } // oudere iPhones
+  }
+  if (AC.state !== 'running') { const q = AC.resume(); q && q.catch(() => { }); } if (hush && hush.paused) { const q = hush.play(); q && q.catch(() => { }); }
 }
+for (const t of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(t, audioOn, { capture: true, passive: true });
 function tone(f, to, d, type = 'square', v = .2, when = 0, out = master) { if (!AC) return; const t = when || AC.currentTime, o = AC.createOscillator(), a = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(max(20, to), t + d); a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(a).connect(out); o.start(t); o.stop(t + d); }
 function hiss(d, f, v = .2, when = 0, out = master, type = 'bandpass') { if (!AC) return; const t = when || AC.currentTime, s = AC.createBufferSource(), q = AC.createBiquadFilter(), a = AC.createGain(); s.buffer = nbuf; q.type = type; q.frequency.value = f; a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(q).connect(a).connect(out); s.start(t, Math.random() * .5); s.stop(t + d); }
+// brabbelstem: zaagtand door twee klinkerfilters, elke lettergreep een andere klinker
+const VOW = [[730, 1090], [530, 1840], [390, 1990], [570, 840], [440, 1020]];
+function voice(f, n, sp = .085, v = .5, slide = 1, type = 'sawtooth') {
+  if (!AC) return; for (let i = 0; i < n; i++) { const t = AC.currentTime + i * sp, d = sp * .92, o = AC.createOscillator(), a = AC.createGain(), w = VOW[Math.random() * 5 | 0], k = f * (.88 + Math.random() * .26) * (i === n - 1 ? .86 : 1); o.type = type; o.frequency.setValueAtTime(k, t); o.frequency.linearRampToValueAtTime(k * slide, t + d); a.gain.setValueAtTime(.001, t); a.gain.linearRampToValueAtTime(v, t + d * .25); a.gain.linearRampToValueAtTime(.001, t + d); for (const q of w) { const b = AC.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = q * (f > 250 ? 1.25 : 1); b.Q.value = 6; o.connect(b).connect(a); } a.connect(master); o.start(t); o.stop(t + d); }
+}
+const syl = s => clamp(round(s.length / 7), 3, 11);
+const TALK = { S: s => voice(215, syl(s), .09, .6), K: s => voice(390, syl(s), .07, .5), B: s => voice(92, syl(s), .115, .9, .9), D: () => sfx.chime(), kingfrog: s => { sfx.croak(); voice(120, syl(s), .11, .8, 1.3); }, puffer: () => sfx.raspberry(), kingcrow: () => sfx.caw(), ufo: () => sfx.bleep() };
+const CRY = { beetle: () => { for (let i = 0; i < 3; i++) hiss(.025, 4200, .3, AC && AC.currentTime + i * .05); }, snail: () => hiss(.18, 600, .25), frog: () => sfx.croak(), crow: () => sfx.caw(), fly: () => tone(210, 260, .22, 'sawtooth', .07), mole: () => voice(150, 2, .09, .4), ghost: () => tone(420, 700, .6, 'sine', .12), fish: () => tone(260, 520, .09, 'sine', .2), jelly: () => tone(700, 420, .25, 'sine', .12) };
 const sfx = {
-  jump() { tone(240, 620, .18, 'triangle', .3); }, land() { hiss(.08, 300, .25); }, shoot() { tone(900, 180, .09, 'square', .09); hiss(.05, 2400, .08); }, whip() { hiss(.16, 1500, .35); tone(300, 900, .1, 'sine', .15); },
-  hit() { tone(210, 90, .09, 'square', .14); }, pop() { hiss(.25, 700, .4); tone(420, 60, .25, 'sawtooth', .18); }, gem() { tone(880, 890, .07, 'triangle', .2); tone(1320, 1330, .13, 'triangle', .2, AC && AC.currentTime + .06); }, good() { [523, 659, 784, 1047].forEach((f, i) => tone(f, f, .15, 'triangle', .22, AC && AC.currentTime + i * .07)); },
+  tap() { tone(520, 780, .06, 'triangle', .25); }, step() { stepN ^= 1; hiss(.05, L.th.ice ? 2600 : L.th.top === 'grass' ? 1500 : 800, .3); tone(stepN ? 190 : 160, 90, .05, 'triangle', .22); }, flap() { hiss(.11, 700, .28); }, jet() { hiss(.16, 520, .22); tone(120, 90, .14, 'sawtooth', .05); }, low() { tone(880, 880, .07, 'square', .09); tone(660, 660, .07, 'square', .09, AC && AC.currentTime + .1); },
+  chime() { [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, f, .5, 'sine', .16, AC && AC.currentTime + i * .09)); }, croak() { for (let i = 0; i < 7; i++) tone(170 - (i % 2) * 40, 120, .03, 'sawtooth', .2, AC && AC.currentTime + i * .032); }, caw() { [0, .17].forEach(t => { tone(820, 480, .14, 'sawtooth', .13, AC && AC.currentTime + t); hiss(.12, 1900, .22, AC && AC.currentTime + t); }); }, bleep() { [880, 1320, 740, 1760, 990].forEach((f, i) => tone(f, f, .08, 'square', .09, AC && AC.currentTime + i * .09)); },
+  power() { [392, 523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, f * 1.02, .12, 'square', .12, AC && AC.currentTime + i * .05)); }, eat() { hiss(.06, 1200, .4); hiss(.06, 900, .4, AC && AC.currentTime + .1); tone(330, 520, .16, 'triangle', .25, AC && AC.currentTime + .18); }, roar() { hiss(.9, 220, .8, 0, master, 'lowpass'); tone(190, 60, .9, 'sawtooth', .3); tone(197, 64, .9, 'square', .16); }, ready() { [392, 392, 587].forEach((f, i) => tone(f, f, i > 1 ? .3 : .1, 'square', .13, AC && AC.currentTime + i * .14)); }, hook() { tone(300, 1200, .16, 'triangle', .3); }, ouch() { voice(300, 1, .28, .9, .55); }, yip() { voice(330, 1, .12, .35, 1.5); },
+  jump() { tone(240, 620, .18, 'triangle', .3); }, land() { hiss(.08, 300, .25); }, shoot() { tone(1000, 200, .1, 'square', .13); hiss(.06, 2400, .2); }, whip() { hiss(.16, 1500, .35); tone(300, 900, .1, 'sine', .15); },
+  hit() { tone(310, 120, .09, 'square', .16); hiss(.05, 1600, .25); }, pop() { hiss(.25, 700, .4); tone(420, 60, .25, 'sawtooth', .18); }, gem() { gemN = time - gemT < .7 ? min(gemN + 1, 12) : 0; gemT = time; const f = 880 * 2 ** (gemN / 12); tone(f, f, .07, 'triangle', .28); tone(f * 1.5, f * 1.5, .15, 'triangle', .28, AC && AC.currentTime + .06); }, good() { [523, 659, 784, 1047].forEach((f, i) => tone(f, f, .15, 'triangle', .22, AC && AC.currentTime + i * .07)); },
   hurt() { tone(520, 110, .35, 'sawtooth', .22); }, die() { tone(600, 50, 1, 'sawtooth', .25); hiss(.5, 400, .3); }, boom() { hiss(.5, 160, .9, 0, master, 'lowpass'); tone(110, 30, .4, 'sine', .5); }, bounce() { tone(160, 760, .28, 'sine', .35); }, splash() { hiss(.45, 900, .5); tone(300, 80, .3, 'sine', .2); },
   boost() { hiss(.5, 500, .5); tone(90, 260, .4, 'sawtooth', .16); }, bubble() { [300, 420, 560].forEach((f, i) => tone(f, f * 1.7, .08, 'sine', .25, AC && AC.currentTime + i * .05)); }, raspberry() { for (let i = 0; i < 16; i++) tone(150 - i * 5, 70, .05, 'sawtooth', .2, AC && AC.currentTime + i * .055); },
   win() { [523, 523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, f, .2, 'square', .14, AC && AC.currentTime + i * .12)); }, empty() { tone(140, 120, .05, 'square', .1); }
 };
+let stepN = 0, gemN = 0, gemT = 0, stepD = 0, tickD = 0;
+function foley(dt) { // geluid dat uit de beweging volgt: voetstappen, mantel, motor, dieren, weinig energie
+  const p = pl; if (!AC || p.dead) return; if (p.gr) { stepD += abs(p.vx) * dt; if (stepD > 74) { stepD = 0; sfx.step(); } } else stepD = 50;
+  tickD -= dt; if (tickD <= 0) { const m = L.th.mode; tickD = m === 'fly' ? .13 : m === 'swim' ? 1.5 : .24; if (m === 'fly') sfx.jet(); else if (m === 'swim') sfx.bubble(); else if (p.glide) sfx.flap(); else tickD = 0; }
+  if (p.hp < 30 && floor(time / 1.2) !== floor((time - dt) / 1.2)) sfx.low();
+  for (const f of foes) if (CRY[f.t] && abs(f.x - p.x) < 420 && Math.random() < dt * .22) CRY[f.t]();
+}
 function music() {
   if (!AC || !L || !['play', 'title', 'story'].includes(state)) { nextT = 0; return; }
   const sp = 60 / L.th.bpm / 4; if (nextT < AC.currentTime) nextT = AC.currentTime + .05;
-  while (nextT < AC.currentTime + .15) {
+  while (nextT < AC.currentTime + .3) {
     const s = step16 % 16, bar = (step16 / 16 | 0) % 8, root = 55 * 2 ** ((L.th.key + [0, 0, 5, 0, 7, 5, 3, 0][bar]) / 12), R = rng((bar % 4) * 16 + s + L.n * 999), sc = [0, 3, 5, 6, 7, 10, 12, 15];
-    if ([0, 3, 6, 10, 12].includes(s) || R() < .12) tone(root * (s % 8 === 6 ? 2 : 1), root, sp * 1.7, 'sawtooth', .36, nextT, mus);
+    if ([0, 3, 6, 10, 12].includes(s) || R() < .12) tone(root * (s % 8 === 6 ? 2 : 1), root, sp * 1.7, 'sawtooth', .36, nextT, mus), tone(root * 2, root * 2, sp * 1.3, 'square', .14, nextT, mus); // octaaf erbij: telefoonspeakers laten de lage bas weg
+
     if (s % 8 === 0 || s === 10) tone(150, 40, .14, 'sine', .9, nextT, mus); if (s % 8 === 4) hiss(.13, 1800, .55, nextT, mus); if (s % 2 === 0) hiss(.03, 8000, s % 4 === 2 ? .35 : .18, nextT, mus, 'highpass');
     if (R() < (bar > 3 ? .5 : .3)) { const f = root * 4 * 2 ** (sc[R() * 8 | 0] / 12); tone(f, f * 1.005, sp * 1.5, boss ? 'sawtooth' : 'square', .13, nextT, mus); }
     step16++; nextT += sp;
@@ -748,7 +775,7 @@ function upPlayer(dt) {
   p.coy = p.gr ? .1 : p.coy - dt;
   if (p.buf > 0 && p.coy > 0) {
     p.buf = 0; p.coy = 0;
-    if (keys.down && p.on) { p.drop = .2; p.gr = false; p.y += 4; p.on = null; } else { p.vy = -735 * (L.th.grav < 1500 ? .86 : 1); p.gr = false; p.on = null; p.jmp = true; p.sv = 3; sfx.jump(); burst(p.x, p.y, 5, mix(L.th.tc, '#ffffff', .3), 90, { g: 100 }); }
+    if (keys.down && p.on) { p.drop = .2; p.gr = false; p.y += 4; p.on = null; } else { p.vy = -735 * (L.th.grav < 1500 ? .86 : 1); p.gr = false; p.on = null; p.jmp = true; p.sv = 3; sfx.jump(); if (Math.random() < .25) sfx.yip(); burst(p.x, p.y, 5, mix(L.th.tc, '#ffffff', .3), 90, { g: 100 }); }
   }
   p.drop = max(0, (p.drop || 0) - dt);
   if (p.jmp && !keys.jump && p.vy < -260) p.vy = -260; if (p.vy > -200) p.jmp = false;
@@ -773,8 +800,8 @@ function upPlayer(dt) {
   if (p.y > DEATH) { hurt(30, 0, true); if (!p.dead) { sfx.splash(); burst(p.x, LIQ, 26, L.th.liq, 380); p.x = p.safe[0]; p.y = p.safe[1]; p.vx = p.vy = 0; p.gr = true; p.inv = 1.6; } return; }
   weapons(p, dt, mx);
 }
-const QUIPS = { hurt: ['Au, mijn segmenten!', 'Dat was mijn beste kant!', 'Hé, ik ben biologisch!', 'Auw! Alle vijf mijn harten!'], kill: ['Compost!', 'Doe-doei!', 'Wormstekig!', 'Volgende!'], idle: ['Komt er nog wat van?', 'Kijk, spierballen. Zelf gemaakt.'], boss: ['Die is groot.', 'Ik had thuis moeten blijven.'] };
-const quip = (k, c = 1) => { if (pl.sayT <= 0 && Math.random() < c) { const a = QUIPS[k]; pl.say = a[Math.random() * a.length | 0]; pl.sayT = 1.9; } };
+const QUIPS = { hurt: ['Au, mijn segmenten!', 'Dat was mijn beste kant!', 'Hé, ik ben biologisch!', 'Auw! Alle vijf mijn harten!'], kill: ['Compost!', 'Doei doei!', 'Wormstekig!', 'Volgende!'], idle: ['Komt er nog wat van?', 'Kijk, spierballen. Zelf gemaakt.'], boss: ['Die is groot.', 'Ik had thuis moeten blijven.'] };
+const quip = (k, c = 1) => { if (pl.sayT <= 0 && Math.random() < c) { const a = QUIPS[k]; pl.say = a[Math.random() * a.length | 0]; pl.sayT = 1.9; if (k !== 'hurt') voice(215, syl(pl.say), .09, .5); } };
 function idleJokes(p, dt) { // wie stilstaat krijgt een voorstelling
   const i = p.idle; p.flex = i > 2.5 && i < 5; p.gum = i > 6 && i < 9 ? (i - 6) * 5.5 : 0; p.sleep = i > 11; if (i > 2.5 && i - dt <= 2.5) { p.say = QUIPS.idle[1]; p.sayT = 2.3; } if (i > 9 && i - dt <= 9) { burst(p.x + p.face * 36, p.y - 80, 18, '#ff6ab8', 260); sfx.pop(); p.hurtT = .5; } if (p.sleep && floor(i) !== floor(i - dt)) say(p.x + p.face * 26, p.y - 92, 'z', '#bfe8ff'); if (L.th.mode) p.flex = p.sleep = false;
 }
@@ -797,14 +824,14 @@ function weapons(p, dt, mx) {
       for (const o of p.mega > 0 ? [-.16, 0, .16] : [0]) shots.push({ f: 1, x, y, vx: cos(aim + o) * 820 * p.face, vy: sin(aim + o) * 820 + rand(-14, 14), l: .75, r: 7, d: 1, hm: p.homing > 0 }); parts.push({ x, y, vx: 0, vy: 0, r: 15, c: '#c8ff5a', l: 1, d: 12, g: 0, gl: 1 });
     }
   }
-  if (pressed.whip && p.whip <= 0) { p.whip = .32; p.hitSet = new Set(); sfx.whip(); const h = L.K.find(k => k.k === 'hook' && !p.gr && hypot(k.x - p.x, k.y - p.y + 62) < 215 && k.y < p.y - 30); if (h) { const dx = p.x - h.x, dy = p.y - 62 - h.y; p.hook = { x: h.x, y: h.y, l: max(70, hypot(dx, dy)), a: atan2(dx, dy), w: p.vx / 150 }; p.whip = 0; add(25, h.x, h.y - 20); } }
+  if (pressed.whip && p.whip <= 0) { p.whip = .32; p.hitSet = new Set(); sfx.whip(); const h = L.K.find(k => k.k === 'hook' && !p.gr && hypot(k.x - p.x, k.y - p.y + 62) < 215 && k.y < p.y - 30); if (h) { const dx = p.x - h.x, dy = p.y - 62 - h.y; p.hook = { x: h.x, y: h.y, l: max(70, hypot(dx, dy)), a: atan2(dx, dy), w: p.vx / 150 }; p.whip = 0; sfx.hook(); add(25, h.x, h.y - 20); } }
   if (p.whip > 0) {
     p.whip -= dt; const q = 1 - p.whip / .32, e = sin(PI * q) * 125, a = aim === PI / 2 ? 0 : aim;
     for (const o of [.35, .7, 1]) { const hx = p.x + p.face * (10 + cos(a) * e * o), hy = p.y - 62 + sin(a) * e * o + 14; for (const f of foes.concat(boss || [])) if (!p.hitSet.has(f) && hit(f, hx, hy, 26)) { p.hitSet.add(f); damage(f, 3, p.face); } for (const s of shots) if (!s.f && hypot(s.x - hx, s.y - hy) < 34) { s.f = 1; s.vx = p.face * 620; s.vy = -60; s.d = 4; s.l = 1; s.g = 0; s.k = ''; sfx.hit(); } }
   }
 }
 function hurt(n, dir = 0, pit) {
-  const p = pl; if (p.dead || p.out || (p.inv > 0 || p.giant > 0) && !pit) return; if (p.shield > 0 && !pit) { p.shield--; p.inv = .9; sfx.bounce(); burst(p.x, p.y - 42, 16, '#8be0ff', 280, { g: 0 }); say(p.x, p.y - 100, 'Ploink!', '#8be0ff'); return; } p.hp -= n; quip('hurt', .5); p.inv = 1.3; p.combo = 0; flash = .35; shake = max(shake, 9); p.hook = null; if (!pit) { p.vx = dir * 300; p.vy = -330; p.gr = false; p.on = null; } p.hurtT = .45; sfx.hurt(); say(p.x, p.y - 95, '-' + n, '#ff6a50');
+  const p = pl; if (p.dead || p.out || (p.inv > 0 || p.giant > 0) && !pit) return; if (p.shield > 0 && !pit) { p.shield--; p.inv = .9; sfx.bounce(); burst(p.x, p.y - 42, 16, '#8be0ff', 280, { g: 0 }); say(p.x, p.y - 100, 'Ploink!', '#8be0ff'); return; } p.hp -= n; quip('hurt', .5); p.inv = 1.3; p.combo = 0; flash = .35; shake = max(shake, 9); p.hook = null; if (!pit) { p.vx = dir * 300; p.vy = -330; p.gr = false; p.on = null; } p.hurtT = .45; sfx.hurt(); sfx.ouch(); say(p.x, p.y - 95, '-' + n, '#ff6a50');
   if (p.hp <= 0) { p.hp = 0; p.dead = .001; p.vy = -560; p.glide = false; run.lives--; sfx.die(); hitstop = .12; burst(p.x, p.y - 45, 24, [PINK, GOLD, SUIT], 360); if (p.y > LIQ) p.y = LIQ; }
 }
 function afterDeath() {
@@ -819,7 +846,7 @@ function damage(f, n, dir) {
   if (f.hp > 0) { if (!f.sz && f.t !== 'mole') f.x += dir * 5; return; }
   if (f.dead) return; f.dead = true; if (f === boss) return bossDead();
   const p = pl; p.combo++; p.comboT = 2.6; const m = min(p.combo, 8); add(PT[f.t] * m, f.x, f.y - 50); if (m > 1) say(f.x, f.y - 74, 'x' + m, '#ff9a4a');
-  sfx.pop(); quip('kill', .12); corpses.push({ ...f, dead: 0, vx: (dir || rand(-1, 1)) * rand(120, 260), vy: -420, rot: 0, vr: rand(6, 14) * (dir || 1), l: 1.5 }); if (f.t === 'mine') { sfx.boom(); parts.push({ x: f.x, y: f.y - 22, vx: 0, vy: 0, r: 120, c: '#ffb040', l: 1, d: 4, g: 0, gl: 1 }); corpses.pop(); } hitstop = .035; shake = max(shake, 4); burst(f.x, f.y - 20, 22, f.t === 'ghost' ? ['#a4dccb', '#eafff6'] : ['#9be52c', '#63a82f', '#d8ff8a'], 330); parts.push({ x: f.x, y: f.y - 20, vx: 0, vy: 0, r: 60, c: '#fff0a0', l: 1, d: 6, g: 0, gl: 1 }); if (Math.random() < .28) L.K.push({ k: Math.random() < .35 ? 'hp' : 'ammo', x: f.x, y: f.y - 34, s: 0 });
+  sfx.pop(); CRY[f.t] && CRY[f.t](); quip('kill', .12); corpses.push({ ...f, dead: 0, vx: (dir || rand(-1, 1)) * rand(120, 260), vy: -420, rot: 0, vr: rand(6, 14) * (dir || 1), l: 1.5 }); if (f.t === 'mine') { sfx.boom(); parts.push({ x: f.x, y: f.y - 22, vx: 0, vy: 0, r: 120, c: '#ffb040', l: 1, d: 4, g: 0, gl: 1 }); corpses.pop(); } hitstop = .035; shake = max(shake, 4); burst(f.x, f.y - 20, 22, f.t === 'ghost' ? ['#a4dccb', '#eafff6'] : ['#9be52c', '#63a82f', '#d8ff8a'], 330); parts.push({ x: f.x, y: f.y - 20, vx: 0, vy: 0, r: 60, c: '#fff0a0', l: 1, d: 6, g: 0, gl: 1 }); if (Math.random() < .28) L.K.push({ k: Math.random() < .35 ? 'hp' : 'ammo', x: f.x, y: f.y - 34, s: 0 });
 }
 function foeShot(x, y, vx, vy, o) { shots.push({ x, y, vx, vy, l: 4, r: 9, d: 12, ...o }); }
 function upFoe(f, dt) {
@@ -846,7 +873,7 @@ function upFoe(f, dt) {
 }
 
 /* ========== 12. Eindbazen ========== */
-function startBoss() {
+function startBoss() { sfx.roar();
   const a = L.arena, t = L.th.boss, hp = { kingfrog: 55, puffer: 70, kingcrow: 80, ufo: 95, baron: 120 }[t]; pl.sayT = 0; quip('boss'); const hi = { kingcrow: 330, puffer: 430, ufo: 260 }[t]; lockCam = true; sfx.boom(); shake = 14;
   boss = { t, x: a.x1 - 170, y: hi || gh(L, a.x1 - 170), vx: 0, vy: 0, hp, mx: hp, face: -1, st: 'in', c1: 1.4, n: 0, sz: { kingfrog: [74, 130], kingcrow: [76, 118], baron: [84, 150], puffer: [58, 108], ufo: [90, 84] }[t], s: 0, y0: hi, big: 0 };
 }
@@ -894,12 +921,12 @@ function upWorld(dt) {
   L.K = L.K.filter(k => {
     if (k.k === 'hook') return true; if (p.dead || hypot(k.x - p.x, k.y - (p.y - 42)) > 44) return true;
     if (k.k === 'ring') { add(250, k.x, k.y - 40); sfx.good(); burst(k.x, k.y, 20, ['#ffd23f', '#5ad0ff'], 260, { g: 0 }); return false; }
-    if (k.k === 'gem') { if (!k.extra) L.gems++; add(50); sfx.gem(); burst(k.x, k.y, 6, '#ffe27a', 130, { g: 0 }); } else { sfx.good(); burst(k.x, k.y, 14, '#ffffff', 170, { g: 0 }); add(100); if (k.k === 'hp') { p.hp = min(100, p.hp + 35); say(k.x, k.y - 20, '+35 energie', '#ff8a8a'); } if (k.k === 'ammo') { p.ammo = min(150, p.ammo + 40); say(k.x, k.y - 20, '+40 slijm', '#a8ff5a'); } const P = { mega: ['mega', 10, 'Megaslijm!'], shield: ['shield', 3, 'Bubbelschild!'], giant: ['giant', 8, 'GROEIMEST!'], homing: ['homing', 12, 'Slimme slijm!'], magnet: ['magnet', 14, 'Muntmagneet!'] }[k.k]; if (P) { p[P[0]] = P[1]; say(k.x, k.y - 20, P[2], '#8be0ff'); p.sv = 5; if (k.k === 'giant') shake = 10; } } return false;
+    if (k.k === 'gem') { if (!k.extra) L.gems++; add(50); sfx.gem(); burst(k.x, k.y, 6, '#ffe27a', 130, { g: 0 }); } else { k.k === 'hp' || k.k === 'ammo' ? sfx.eat() : sfx.power(); burst(k.x, k.y, 14, '#ffffff', 170, { g: 0 }); add(100); if (k.k === 'hp') { p.hp = min(100, p.hp + 35); say(k.x, k.y - 20, '+35 energie', '#ff8a8a'); } if (k.k === 'ammo') { p.ammo = min(150, p.ammo + 40); say(k.x, k.y - 20, '+40 slijm', '#a8ff5a'); } const P = { mega: ['mega', 10, 'Megaslijm!'], shield: ['shield', 3, 'Bubbelschild!'], giant: ['giant', 8, 'GROEIMEST!'], homing: ['homing', 12, 'Slimme slijm!'], magnet: ['magnet', 14, 'Muntmagneet!'] }[k.k]; if (P) { p[P[0]] = P[1]; say(k.x, k.y - 20, P[2], '#8be0ff'); p.sv = 5; if (k.k === 'giant') shake = 10; } } return false;
   });
   for (const f of foes) upFoe(f, dt); foes = foes.filter(f => !f.dead); if (boss) upBoss(dt);
   if (L.arena && !L.bossDone && !boss && !p.dead && p.x > L.arena.x0 + 230) startBoss();
   corpses = corpses.filter(c => (c.l -= dt) > 0); for (const c of corpses) { c.vy += 1300 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.rot += c.vr * dt; }
-  if (L.th.mode !== 'swim' && !L.th.dark) { gagT -= dt; if (gagT < 0 && !gag && !boss) gag = { x: cam.x + W + 80, y: cam.y + rand(120, 230), s: 0 }; if (gag) { gag.s += dt; gag.x -= (L.th.mode ? -60 : 75) * dt; if (gag.hit) { gag.vy = (gag.vy || -200) + 900 * dt; gag.y += gag.vy * dt; } else for (const s of shots) if (s.f && hypot(s.x - gag.x, s.y - gag.y) < 48) { gag.hit = 1; s.l = 0; add(1000, gag.x, gag.y - 60); say(gag.x, gag.y - 90, 'Mijn balkonplantjes!', '#fff3dc'); sfx.raspberry(); } if (gag.x < cam.x - 120 || gag.y > cam.y + 700) { gag = null; gagT = 22; } } }
+  if (L.th.mode !== 'swim' && !L.th.dark) { gagT -= dt; if (gagT < 0 && !gag && !boss) gag = { x: cam.x + W + 80, y: cam.y + rand(120, 230), s: 0 }; if (gag) { gag.s += dt; gag.x -= (L.th.mode ? -60 : 75) * dt; if (gag.hit) { gag.vy = (gag.vy || -200) + 900 * dt; gag.y += gag.vy * dt; } else for (const s of shots) if (s.f && hypot(s.x - gag.x, s.y - gag.y) < 48) { gag.hit = 1; s.l = 0; add(1000, gag.x, gag.y - 60); say(gag.x, gag.y - 90, 'Hé, mijn ballon!', '#fff3dc'); sfx.raspberry(); } if (gag.x < cam.x - 120 || gag.y > cam.y + 700) { gag = null; gagT = 22; } } }
   if (!p.out && !p.dead && abs(p.x - L.exit) < (L.th.mode ? 70 : 34) && (!L.arena || L.bossDone) && (L.th.mode || p.y > gh(L, L.exit) - 120)) { p.out = .001; p.inv = 9; sfx.win(); }
   for (const s of shots) {
     s.l -= dt; if (s.hm) { let b = null, e = 420; for (const f of boss && !boss.dead ? foes.concat(boss) : foes) { const q = hypot(f.x - s.x, f.y - 24 - s.y); if (q < e && (f.up === undefined || f.up > .5)) { e = q; b = f; } } if (b) { const a = atan2(b.y - (b.sz ? b.sz[1] / 2 : 24) - s.y, b.x - s.x); s.vx = lerp(s.vx, cos(a) * 820, dt * 11); s.vy = lerp(s.vy, sin(a) * 820, dt * 11); } } if (s.g) s.vy += s.g * dt; s.x += s.vx * dt; s.y += s.vy * dt; const h = gh(L, s.x);
@@ -920,28 +947,28 @@ function upCape(dt) { // mantel met verlet-punten
 function upFx(dt) { for (const q of parts) { q.l -= q.d * dt; q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; } parts = parts.filter(q => q.l > 0); for (const s of texts) { s.l -= dt * 1.1; s.y -= 45 * dt; } texts = texts.filter(s => s.l > 0); shake = max(0, shake - dt * 30); flash = max(0, flash - dt * 1.6); }
 function tick(dt) {
   time += dt; if (state === 'title') { cam.x = 700 + sin(time * .04) * 500; cam.y = 200; L.t += dt; return; } if (state === 'story') { L.t += dt; if (tale) tale.t += dt; return; } if (state !== 'play') return;
-  cardT = max(0, cardT - dt); if (hitstop > 0) { hitstop -= dt; return; } upPlayer(dt); if (state !== 'play') return; if (pl.hurtT > 0) pl.hurtT -= dt; upWorld(dt); upCape(dt); upFx(dt); for (const k in pressed) pressed[k] = false;
+  cardT = max(0, cardT - dt); if (hitstop > 0) { hitstop -= dt; return; } upPlayer(dt); if (state !== 'play') return; if (pl.hurtT > 0) pl.hurtT -= dt; foley(dt); upWorld(dt); upCape(dt); upFx(dt); for (const k in pressed) pressed[k] = false;
 }
 /* ========== 9b. Het verhaal ========== */
 // wie: S Sjaak, K kabouter Kees, B Baron Mol, D de druppel, of een eindbaas. Derde veld: houding van Sjaak.
 const WHO = { S: 'Sjaak', K: 'Kabouter Kees', B: 'Baron Mol', D: '', kingfrog: 'Koning Kwaak', puffer: 'Bolle Bert', kingcrow: 'Koning Kraa', ufo: 'Het Moederschip' };
 const STORY = [
-  [['D', 'Diep onder de tuin hing de Gouden Druppel. Zolang die glom, viel er regen en bleef de aarde lekker klef.'], ['B', 'Mijn druppel nu! Ik breek hem in vijf stukken, dan vindt niemand hem ooit terug. Muhaha! Kuch.'], ['K', 'Ramp! En ik heb net mijn superpak te heet gewassen. Het past alleen nog om een worm.'], ['S', 'Ik ben een worm. Ik heb niet eens armen.', ''], ['K', 'Nu wel.'], ['S', 'Hé. Spierballen! Waar woont die mol?', 'flex']],
-  [['S', 'De schroothoop is schoon. Nou ja, leger.'], ['K', 'De baron trok door mijn moestuin. Pas op de slakken, die heb ik per ongeluk kanonnen gegeven.'], ['S', 'Per ongeluk?', 'hurt']],
-  [['K', 'In de kristalgrot zit het eerste stuk van de druppel. Koning Kwaak gebruikt het als nachtlampje.'], ['kingfrog', 'Kwaak. Het is hier donker en ik ben gevoelig.'], ['S', 'Dan laten we het licht even uitgaan.', 'flex']],
-  [['S', 'Eén stuk binnen. De rest?'], ['K', 'Het tweede ligt in de vijver, bij Bolle Bert. Hier, een snorkel.'], ['S', 'Ik adem door mijn huid, Kees.'], ['K', 'Hij staat je gewoon leuk.']],
-  [['puffer', 'Pffffrrrt...'], ['S', 'Twee stukken. En ik ruik naar vis.', 'hurt'], ['K', 'Mooi, dan de koelkast. De baron verstopte daar zijn kaart, achter de melk.']],
-  [['K', 'Koning Kraa heeft stuk drie, boven op de kliffen. Ik heb een jetpack gebouwd van colaflessen en pepermunt.'], ['S', 'Is dat veilig?'], ['K', 'Het is vooral plakkerig.']],
-  [['S', 'Drie stukken! Nu terug naar de grond, graag.'], ['K', 'De kortste weg loopt over het kerkhof. Niets om bang voor te zijn.'], ['S', 'Waarom klapperen je tanden dan?', 'hurt']],
-  [['B', 'Die worm leeft nog? Steek de barbecue aan!'], ['S', 'Ik ben geen saté.', 'flex'], ['K', 'Ren erdoorheen. Bij de worstjes linksaf.']],
-  [['K', 'Stuk vier zweeft in de ruimte. De raket was op, dus ik heb de wc omgebouwd.'], ['S', 'Was hij nog in gebruik?'], ['K', 'Nu niet meer. Doortrekken is gas geven!']],
-  [['ufo', 'Bliep. Vierde stuk overgedragen. Bliep.'], ['K', 'Nog één stuk. De baron draagt het zelf, in zijn paleis.'], ['S', 'Tijd om die mol een lesje te leren. Of twee.', 'flex']]
+  [['D', 'Diep onder de tuin hangt de Gouden Druppel. Zolang hij glanst, valt er regen en blijft de aarde lekker vochtig.'], ['B', 'Maar nu is hij van mij! Ik breek hem in vijf stukken, dan vindt niemand hem ooit terug. Muhaha! Uche, uche.'], ['K', 'Superworm, help! Baron Mol heeft de Gouden Druppel gestolen!'], ['S', 'Rustig maar, Kees. Mijn cape is gestreken en mijn slijmblaster is geladen. Waar is hij heen?'], ['K', 'Naar de schroothoop. Doe je voorzichtig?'], ['S', 'Voorzichtig? Ik ben Superworm!', 'flex']],
+  [['S', 'Op de schroothoop lag geen druppel. Wel een hoop boze kevers.'], ['K', 'De baron is dwars door mijn moestuin gevlucht. Kijk uit voor de slakken, want die schieten.'], ['S', 'Sinds wanneer schieten slakken?', 'hurt'], ['K', 'Sinds ik ze een kanon heb gegeven. Het leek me handig tegen het onkruid.']],
+  [['K', 'In de Kristalgrot ligt het eerste stuk van de druppel. Koning Kwaak gebruikt het als nachtlampje.'], ['kingfrog', 'Kwaak! Blijf van mijn lampje af. Ik ben bang in het donker.'], ['S', 'Sorry, majesteit. Lampje uit, het is bedtijd.', 'flex']],
+  [['S', 'Eén stuk binnen, nog vier te gaan.'], ['K', 'Het tweede stuk ligt op de bodem van de vijver, bij Bolle Bert. Hier, zet deze snorkel op.'], ['S', 'Ik ben een worm, Kees. Ik adem door mijn huid.'], ['K', 'Dat weet ik. Maar hij staat je zo leuk.']],
+  [['puffer', 'Pffffrrrt...'], ['S', 'Dat is stuk twee. En nu ruik ik de hele week naar vis.', 'hurt'], ['K', 'Dan kun je mooi uitwaaien in de koelkast. De baron heeft daar een kaart verstopt, achter de melk.']],
+  [['K', 'Volgens de kaart ligt stuk drie boven op de Kraaienkliffen, bij Koning Kraa. Ik heb een jetpack voor je gebouwd van colaflessen en pepermunt.'], ['S', 'Is dat veilig?'], ['K', 'Nee. Maar wel heel snel.']],
+  [['S', 'Drie stukken! Mag ik nu weer met beide laarzen op de grond?'], ['K', 'Ja hoor. De kortste weg loopt over het kerkhof. Daar is echt niets engs aan.'], ['S', 'Waarom klappertand je dan?', 'hurt']],
+  [['B', 'Leeft die worm nou nog? Steek de barbecue aan!'], ['S', 'Ik ben geen saté, baron!', 'flex'], ['K', 'Ren zo hard als je kunt. En blijf van de worstjes af!']],
+  [['K', 'Het vierde stuk zweeft in de ruimte. Ik had geen raket, dus heb ik de wc omgebouwd.'], ['S', 'Die was toch niet meer in gebruik?'], ['K', 'Nu niet meer. Doortrekken is gas geven!']],
+  [['ufo', 'Bliep. U hebt gewonnen. Hier is het vierde stuk. Bliep.'], ['K', 'Nog één stuk! Dat bewaakt de baron zelf, in zijn paleis.'], ['S', 'Mooi. Dan ga ik die mol eens een lesje leren.', 'flex']]
 ];
-const ENDING = [['B', 'Genoeg! Neem hem maar. Ik wilde alleen mijn balkonplantje water geven.'], ['S', 'Je had het ook kunnen vragen.', 'hurt'], ['D', 'Vijf stukken klikten in elkaar. Boven de tuin viel de eerste dikke regendruppel.'], ['K', 'Je hebt ons gered, Sjaak! Mag ik mijn pak nu terug?'], ['S', 'Dat is helaas gekrompen.', 'flex']];
+const ENDING = [['B', 'Genoeg! Neem hem maar mee. Ik wilde alleen mijn balkonplantjes water geven.'], ['S', 'Dat had je toch gewoon kunnen vragen?', 'hurt'], ['D', 'De vijf stukken klikten in elkaar. Even later viel de eerste dikke regendruppel op de tuin.'], ['K', 'Je hebt de tuin gered, Superworm! Hoe kan ik je ooit bedanken?'], ['S', 'Geef de wc terug. Ik moet al sinds de ruimte.', 'flex']];
 let tale = null; // {lines, i, t, done}
 const dropModel = () => { El(0, 0, 0, 24, 24, 22, '#ffae10', GLO, 1); Li(0, -8, 0, 0, -56, 0, 20, .6, '#ffae10', GLO, 8); El(-9, -3, 17, 4, 8, 3, '#fff0b0', EMI, 3); };
 function tell(lines, done) { tale = { lines, i: 0, t: 0, done }; state = 'story'; clearKeys(); show('story'); line2(); }
-function line2() { const [w, s] = tale.lines[tale.i]; tale.t = 0; $('storyN').textContent = WHO[w]; $('storyN').style.display = WHO[w] ? '' : 'none'; $('storyT').textContent = s; w === 'S' ? sfx.jump() : w === 'K' ? sfx.good() : w === 'B' ? sfx.boom() : sfx.gem(); }
+function line2() { const [w, s] = tale.lines[tale.i]; tale.t = 0; $('storyN').textContent = WHO[w]; $('storyN').style.display = WHO[w] ? '' : 'none'; $('storyT').textContent = s; TALK[w](s); }
 function nextLine() { if (!tale) return; if (++tale.i >= tale.lines.length) endTale(); else line2(); }
 function endTale() { const d = tale && tale.done; tale = null; if (d) d(); }
 function drawTale() {
@@ -1089,16 +1116,16 @@ function listHS(el, mark) { el.textContent = ''; const a = loadHS(); if (!a.leng
 function clearKeys() { for (const k in keys) keys[k] = false; for (const k in pressed) pressed[k] = false; }
 function toTitle() { state = 'title'; startLevel(0); listHS($('hs1')); show('title'); }
 function newGame() { audioOn(); run = { score: 0, lives: 3, level: 0, drops: 0 }; hsc = null; pl = null; go(0); }
-function go(n) { startLevel(n, n > 0); clearKeys(); const play = () => { cardT = 3; state = 'play'; clearKeys(); show(null); if (document.activeElement) document.activeElement.blur(); }; tell(STORY[n], play); }
+function go(n) { startLevel(n, n > 0); clearKeys(); const play = () => { cardT = 3; sfx.ready(); state = 'play'; clearKeys(); show(null); if (document.activeElement) document.activeElement.blur(); }; tell(STORY[n], play); }
 function pause(on) { if (on && state === 'play') { state = 'pause'; clearKeys(); show('pause'); } else if (!on && state === 'pause') { state = 'play'; show(null); document.activeElement.blur(); } }
 function levelDone() {
   const par = max(0, round(200 - L.t)) * 10, hp = round(pl.hp) * 10, gm = round(L.gems / L.total * 1000), all = L.gems >= L.total ? 2000 : 0; add(par + hp + gm + all); const last = L.n === 9; if (last) add(run.lives * 5000);
   state = 'clear'; $('clearT').textContent = last ? 'De tuin is gered!' : 'Level gehaald!'; $('tally').innerHTML = [['Tijdbonus', par], ['Energie', hp], [`Munten ${L.gems}/${L.total}`, gm], ...(all ? [['Alles gevonden', all]] : []), ...(last ? [[`Levens over: ${run.lives}`, run.lives * 5000]] : [])].map(r => `<div><span>${r[0]}</span><span>${fmt(r[1])}</span></div>`).join('') + `<div class="sum"><span>Score</span><span>${fmt(run.score)}</span></div>`; $('bNext').textContent = last ? 'Naar de highscores' : 'Volgend level'; show('clear');
 }
-function endGame(won) { state = 'over'; const a = loadHS(), q = run.score > 0 && (a.length < 5 || run.score > a[a.length - 1].s); $('overT').textContent = won ? 'Uitgespeeld!' : 'Game over'; $('overP').textContent = `${won ? 'Baron Mol is verslagen.' : `Je strandde in level ${L.n + 1}: ${L.th.n}.`} Score: ${fmt(run.score)}${q ? '. Dat is een plek in de top 5!' : ''}`; $('nameF').style.display = q ? '' : 'none'; listHS($('hs2')); show('over'); }
+function endGame(won) { state = 'over'; const a = loadHS(), q = run.score > 0 && (a.length < 5 || run.score > a[a.length - 1].s); $('overT').textContent = won ? 'Uitgespeeld!' : 'Game over'; $('overP').textContent = `${won ? 'Baron Mol is verslagen.' : `Je kwam tot level ${L.n + 1}: ${L.th.n}.`} Score: ${fmt(run.score)}${q ? '. Dat is een plek in de top 5!' : ''}`; $('nameF').style.display = q ? '' : 'none'; listHS($('hs2')); show('over'); }
 $('nameF').addEventListener('submit', e => { e.preventDefault(); const r = { n: $('nameI').value.trim().slice(0, 12) || 'Sjaak', s: run.score }, a = [...loadHS(), r].sort((x, y) => y.s - x.s).slice(0, 5); saveHS(a); $('nameF').style.display = 'none'; const keep = loadHS; listHS($('hs2')); [...$('hs2').children][a.indexOf(r)]?.classList.add('new'); $('bAgain').focus(); });
 $('bStart').onclick = newGame; $('bAgain').onclick = toTitle; $('bHelp').onclick = () => show('help'); $('bHelpBack').onclick = () => show('title'); $('bResume').onclick = () => pause(false); $('bQuit').onclick = () => endGame(false); $('bNext').onclick = () => L.n === 9 ? tell(ENDING, () => endGame(true)) : go(L.n + 1); $('bPause').onclick = () => pause(true); $('bLine').onclick = nextLine; $('bSkip').onclick = endTale;
-function mute() { muted = !muted; if (master) master.gain.value = muted ? 0 : .5; $('wave').style.display = muted ? 'none' : ''; } $('bMute').onclick = e => { mute(); e.currentTarget.blur(); };
+function mute() { muted = !muted; if (master) master.gain.value = muted ? 0 : VOL; $('wave').style.display = muted ? 'none' : ''; } $('bMute').onclick = e => { mute(); e.currentTarget.blur(); };
 const map = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', Space: 'jump', KeyZ: 'jump', KeyX: 'fire', KeyJ: 'fire', KeyC: 'whip', KeyK: 'whip' };
 const press = (k, on) => { if (on && !keys[k]) pressed[k] = true; keys[k] = on; };
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey) return; if (e.code === 'KeyM' && !e.repeat) mute(); if ((e.code === 'KeyP' || e.code === 'Escape') && !e.repeat) { if (state === 'play') pause(true); else pause(false); } if (state === 'play' && map[e.code]) { e.preventDefault(); if (!e.repeat) press(map[e.code], true); } });
@@ -1119,9 +1146,10 @@ function resize() {
   W = clamp(540 * vw / h, 420, 1280); VH = clamp(round(W * h / vw), 540, 960); LFT = (VH - 540) * .3; BT = VH - 540; BY = touchy && VH > 540 ? VH - (clamp(min(vw * .4, h * .44), 128, 176) + 60) * VH / h : VH - 46; const ch = VH > 540 ? 1100 : 800; if (ch !== CH) { CH = ch; chunks.clear(); } dk.height = round(320 * VH / W);
   $('stage').style.height = h + 'px'; const dpr = min(devicePixelRatio || 1, 2); let s = h / VH * dpr; if (s * W > 2000) s = 2000 / W; scale = s; cv.width = round(W * s); cv.height = round(VH * s); cv.style.objectFit = 'cover'; const n = clamp(s, .6, 1.7); if (abs(n - cs) > .01) { cs = n; chunks.clear(); cache3.clear(); }
 }
-addEventListener('resize', resize);
+addEventListener('resize', resize); addEventListener('click', e => e.target.closest('.btn,#tools button') && e.target.closest('#bLine') === null && sfx.tap());
 let lastT = 0, acc = 0, slow = .016;
-function frame(t) { requestAnimationFrame(frame); const d = min(.1, (t - lastT) / 1000 || 0); lastT = t; slow = lerp(slow, d, .03); if (slow > .026 && Q > .5) { Q -= .1; slow = .016; } pad(); acc += d; while (acc >= 1 / 60) { tick(1 / 60); acc -= 1 / 60; } music(); render(); }
+function frame(t) { requestAnimationFrame(frame); const d = min(.1, (t - lastT) / 1000 || 0); lastT = t; slow = lerp(slow, d, .03); if (slow > .026 && Q > .5) { Q -= .1; slow = .016; } pad(); acc += d; while (acc >= 1 / 60) { tick(1 / 60); acc -= 1 / 60; } render(); }
+setInterval(music, 60); // los van het beeld, zodat de muziek niet hapert als het tekenen even traag is
 resize(); if (gl) { toTitle(); requestAnimationFrame(frame); } else { document.querySelector('#title .row').textContent = 'Dit spel heeft WebGL 2 nodig. Zet hardwareversnelling aan of probeer een andere browser.'; }
 </script>
 </body>
