@@ -74,7 +74,9 @@ input{font-size:20px;font-weight:700;width:210px;min-height:52px;text-align:cent
 #abc [data-k=jump]{right:0;top:28%;background:rgba(232,67,46,.5)}#abc [data-k=fire]{left:6%;bottom:0}#abc [data-k=whip]{left:6%;top:0}
 .hap{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;-webkit-tap-highlight-color:transparent}.hapL{position:fixed;left:-99px;top:0;opacity:0;pointer-events:none}
 .hapB{position:absolute;width:43%;height:43%;pointer-events:none}.play .hapB{pointer-events:auto}#abc .hapB[data-k=jump],#abc .hapB[data-k=fire],#abc .hapB[data-k=whip]{background:none}
-#dpad .dn,#abc button.dn{background:rgba(255,210,63,.85);border-color:#fff3dc;color:#3b1020;transform:scale(.94)}#dpad .dn svg{fill:#3b1020}
+#dpad i,#abc button{box-shadow:0 5px 0 rgba(10,3,7,.55),inset 0 2px 3px rgba(255,255,255,.22);transition:transform .16s cubic-bezier(.3,1.9,.5,1),box-shadow .16s,background .16s}
+#dpad .dn,#abc button.dn{background:rgba(255,210,63,.85);border-color:#fff3dc;color:#3b1020;transform:translateY(5px) scale(.9);box-shadow:0 0 0 rgba(10,3,7,.55),inset 0 5px 9px rgba(59,16,32,.55),0 0 18px rgba(255,210,63,.55);transition-duration:.03s}
+#dpad .dn svg{fill:#3b1020}
 .say .row{margin-top:10px}.touch .say{font-size:16px;padding:8px 14px 12px;border-radius:14px}.touch .say p{min-height:0}.touch #story{padding:10px}
 .keys.t,.touch .keys.p{display:none}.touch .keys.t{display:grid}
 @media(max-height:480px){.screen{gap:9px;justify-content:safe center}.btn{min-height:44px;font-size:17px;padding:6px 22px}#title .box{padding:8px 14px;font-size:15px}h1{font-size:clamp(30px,6vw,46px)}}
@@ -756,6 +758,7 @@ const SY = (() => {
   const FX = {
     kick: () => sat(add(sweep(.34, 190, 47, 34, 10), band(.012, 3000, .7, t => E(-t * 300)), .5), 2.2), snare: () => { const a = band(.24, 3200, .5, t => E(-t * 19), 2); add(a, band(.2, 1700, .8, t => E(-t * 25)), 1.1); add(a, sweep(.16, 290, 185, 40, 21), 1.1); return sat(a, 1.6); },
     hat: () => metal(.07, 75), ohat: () => metal(.32, 11), crash: () => add(metal(1.5, 3), band(1.5, 5200, .6, t => E(-t * 3.6)), 1), tom: () => sat(add(sweep(.38, 170, 92, 16, 9), band(.02, 1500, 1, t => E(-t * 200)), .5), 1.5), rim: () => add(sweep(.06, 1750, 1650, 10, 75), band(.03, 2600, 3, t => E(-t * 160)), .8), shak: () => band(.07, 6500, .9, t => Math.min(1, t / .018) * E(-t * 48), 2), clap: () => { const a = mk(.24, () => 0); for (const t of [0, .011, .023]) add(a, band(.2, 1250, 1.4, u => E(-u * (t > .02 ? 24 : 190))), 1, t); return a; }, snap: () => add(band(.09, 2300, 3.5, t => E(-t * 65)), sweep(.03, 1500, 900, 60, 120), .5),
+    clk: () => { const a = band(.03, 2900, 1.6, t => E(-t * 420)); add(a, sweep(.03, 420, 190, 90, 150), 1.1); return add(a, band(.012, 5200, 1, t => E(-t * 700)), .5, .003); }, clku: () => add(band(.022, 4300, 2, t => E(-t * 480)), sweep(.02, 700, 420, 90, 230), .5),
     tap: () => add(sweep(.09, 980, 880, 30, 48), band(.01, 3000, 1, t => E(-t * 400)), .5), empty: () => add(band(.03, 2400, 4, t => E(-t * 170)), sweep(.07, 240, 150, 30, 60), .6, .012),
     shoot: () => { const a = sweep(.17, 1150, 190, 30, 17); add(a, band(.13, t => 700 + 2900 * E(-t * 26), 1.6, t => E(-t * 26)), 1.3); add(a, sweep(.09, 190, 75, 30, 34), 1); add(a, blup(420, 900, .05), .35, .05); return sat(a, 1.5); },
     hit: () => { const a = band(.16, t => 2300 * E(-t * 16) + 350, 1.3, t => E(-t * 24) * (.6 + .4 * S(P2 * 62 * t))); add(a, sweep(.1, 330, 110, 32, 26), .8); return add(a, blup(260, 620, .07), .5, .04); },
@@ -869,7 +872,7 @@ const SONGS = [
     a: 'a---a-b-a---G---|a---------------|b---b-c-b---a---|b---------------|e---d-c-e---d-c-|h-------g-e-d-c-|d---b---G---b---|c---b-a-G-------', b: 'f-d-f-h-f---d---|h-k-j-h-f-------|h-f-h-j-h---f---|m-j-h-f-e-------|i-g-i-k-i---g---|n-k-i-g-f-------|b-d-f-d-b-d-f-i-|i---f---d---b---' }
 ];
 for (const s of SONGS) { s.a = s.a.replace(/\|/g, ''); s.b = s.b.replace(/\|/g, ''); s.use = [...new Set([s.bass[0], s.comp[0], s.comp2 && s.comp2[0], s.lead[0], s.lead2 && s.lead2[0], 'brass', 'steel', 'tuba'].filter(Boolean))]; }
-SY.need([...SONGS[0].use, 'kick', 'snare', 'hat', 'tap'], true);
+SY.need([...SONGS[0].use, 'kick', 'snare', 'hat', 'tap', 'clk', 'clku'], true);
 const AIR = { drip: ['wind', .1, .5, 'drip'], sparkle: ['wind', .1, .42, 'drip'], bubble: ['water', .4, .3], snow: ['hum', .16, .2], leaves: ['wind', .3, .12], mist: ['wind', .22, .34, 'crick'], ember: ['fire', .4, .12], stars: ['hum', .12, .4], pollen: ['wind', .08, .1, 'bird'], dust: ['wind', .2, .13] };
 let curS = null, curA = null, airS = null;
 function foley(dt) { // geluid dat uit de beweging volgt: voetstappen, mantel, motor, dieren, weinig energie
@@ -1315,10 +1318,11 @@ if (touchy) document.body.classList.add('touch');
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
 const mkSwitch = (to, cls) => { const q = document.createElement('input'); q.type = 'checkbox'; q.setAttribute('switch', ''); q.className = cls; q.tabIndex = -1; q.setAttribute('aria-hidden', 'true'); to.append(q); return q; };
 let hapL = null; if (touchy && IOS && !navigator.vibrate) { hapL = document.createElement('label'); hapL.className = 'hapL'; hapL.setAttribute('aria-hidden', 'true'); mkSwitch(hapL, ''); document.body.append(hapL); mkSwitch($('dpad'), 'hap'); for (const b of $('abc').querySelectorAll('button')) { const d = document.createElement('div'); d.className = 'hapB'; d.dataset.k = b.dataset.k; b.after(d); mkSwitch(d, 'hap'); } }
+const feel = (down, v = 1) => { if (down) buzz(); if (master) smp(down ? 'clk' : 'clku', (down ? .75 : .4) * v, vr(.05), 0, 0, master); }; // droog klikje bij indrukken, zachter bij loslaten
 const buzz = (ms = 10) => { try { if (navigator.vibrate) navigator.vibrate(ms); else if (hapL) hapL.click(); } catch { } };
-$('abc').querySelectorAll('button').forEach(b => { const k = b.dataset.k, up = () => { keys[k] = false; b.classList.remove('dn'); }; for (const el of [b, $('abc').querySelector(`.hapB[data-k=${k}]`)]) { if (!el) continue; el.addEventListener('pointerdown', e => { if (el === b) { e.preventDefault(); b.setPointerCapture(e.pointerId); } b.classList.add('dn'); buzz(); if (state === 'play') press(k, true); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(t, up); } });
+$('abc').querySelectorAll('button').forEach(b => { const k = b.dataset.k, up = () => { keys[k] = false; if (b.classList.contains('dn')) { b.classList.remove('dn'); feel(0); } }; for (const el of [b, $('abc').querySelector(`.hapB[data-k=${k}]`)]) { if (!el) continue; el.addEventListener('pointerdown', e => { if (el === b) { e.preventDefault(); b.setPointerCapture(e.pointerId); } b.classList.add('dn'); feel(1); if (state === 'play') press(k, true); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(t, up); } });
 { // richtingkruis: je duim mag doorschuiven, schuin drukken geeft twee richtingen
-  const d = $('dpad'), set = (x, y) => { const on = { left: x < -.4, right: x > .4, up: y < -.4, down: y > .4 }; d.querySelectorAll('[data-d]').forEach(i => { const k = i.dataset.d; if (on[k] && !i.classList.contains('dn')) buzz(); i.classList.toggle('dn', on[k]); if (state === 'play') press(k, on[k]); else keys[k] = false; }); };
+  const d = $('dpad'), set = (x, y) => { const on = { left: x < -.4, right: x > .4, up: y < -.4, down: y > .4 }; d.querySelectorAll('[data-d]').forEach(i => { const k = i.dataset.d; const was = i.classList.contains('dn'); if (on[k] && !was) feel(1, .8); else if (was && !x && !y) feel(0, .8); i.classList.toggle('dn', on[k]); if (state === 'play') press(k, on[k]); else keys[k] = false; }); };
   const move = e => { const q = d.getBoundingClientRect(), x = e.clientX - q.left - q.width / 2, y = e.clientY - q.top - q.height / 2, l = hypot(x, y); l < q.width * .1 ? set(0, 0) : set(x / l, y / l); };
   let id = null; d.addEventListener('pointerdown', e => { id = e.pointerId; if (!e.target.closest('.hap')) { e.preventDefault(); d.setPointerCapture(id); } move(e); }); d.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) d.addEventListener(t, e => { if (e.pointerId === id) { id = null; set(0, 0); } });
 }
