@@ -47,10 +47,23 @@ input{font-size:20px;font-weight:700;width:210px;min-height:52px;text-align:cent
 #tools{position:absolute;right:10px;top:10px;display:flex;gap:8px}
 #tools button{width:44px;height:44px;border:0;border-radius:12px;background:rgba(30,12,22,.6);cursor:pointer;padding:10px}
 #tools svg{display:block;width:24px;height:24px;fill:#fff3dc}
-#touch{position:fixed;inset:auto 0 0 0;height:0;display:none}
-.play #touch.has{display:block}
-#touch button{position:absolute;bottom:14px;width:66px;height:66px;border-radius:50%;border:2px solid #ffffff88;background:rgba(30,12,22,.5);font-weight:700;font-size:14px;padding:0;touch-action:none}
-#touch button.dn{background:#e8432e}
+#touch{display:none}
+.touch #touch{display:block}
+.touch{background:linear-gradient(160deg,#dcd8cd,#bdb8ab)}
+.touch #stage{border-radius:10px;box-shadow:0 0 0 7px #45424f,0 0 0 9px #2c2a34}
+#dpad,#abc{position:fixed;width:var(--k);height:var(--k);touch-action:none}
+#dpad i{position:absolute;width:34%;height:34%;background:#2b2932;display:grid;place-items:center;box-shadow:0 4px 0 #15141a;border-radius:10px}
+#dpad i:nth-child(1){left:33%;top:0;border-radius:10px 10px 0 0}#dpad i:nth-child(2){left:66%;top:33%;border-radius:0 10px 10px 0}
+#dpad i:nth-child(3){left:33%;top:66%;border-radius:0 0 10px 10px}#dpad i:nth-child(4){left:0;top:33%;border-radius:10px 0 0 10px}
+#dpad i:nth-child(5){left:33%;top:33%;border-radius:0;box-shadow:none}
+#dpad svg{width:56%;height:56%;fill:#a8a4b4}#dpad .dn{background:#17161c}#dpad .dn svg{fill:#ffd23f}
+#abc button{position:absolute;width:43%;height:43%;border:0;border-radius:50%;background:#a3164c;color:#ffe3ec;font:400 22px "Bowlby One",Impact,sans-serif;box-shadow:0 5px 0 #5f0a2a;padding:0;touch-action:none}
+#abc button.dn{transform:translateY(4px);box-shadow:0 1px 0 #5f0a2a;background:#8a1040}
+#abc [data-k=jump]{right:0;top:28%}#abc [data-k=fire]{left:6%;bottom:0}#abc [data-k=whip]{left:6%;top:0;background:#14616b;box-shadow:0 5px 0 #0a363d}
+#bSt{position:fixed;height:44px;width:84px;background:none;border:0;padding:0;color:#45424f;font-weight:700;font-size:13px;touch-action:none}
+#bSt::before{content:"";display:block;width:54px;height:13px;margin:0 auto 3px;border-radius:8px;background:#6d6977;box-shadow:0 2px 0 #45424f;transform:rotate(-18deg)}
+.say .row{margin-top:10px}.touch .say{font-size:16px;padding:8px 14px 12px;border-radius:14px}.touch .say p{min-height:0}.touch #story{padding:10px}.touch #bPause{display:none!important}
+.keys.t,.touch .keys.p{display:none}.touch .keys.t{display:grid}
 @media(max-height:480px){.screen{gap:9px;justify-content:safe center}.btn{min-height:44px;font-size:17px;padding:6px 22px}#title .box{padding:8px 14px;font-size:15px}h1{font-size:clamp(30px,6vw,46px)}}
 @media(max-width:620px){#title{justify-content:safe center}}
 </style>
@@ -73,7 +86,13 @@ input{font-size:20px;font-weight:700;width:210px;min-height:52px;text-align:cent
 
   <div class="screen dim" id="help">
     <h2>Besturing</h2>
-    <div class="box keys">
+    <div class="box keys t">
+      <span><kbd>A</kbd></span><span>Springen. Vasthouden is zweven. In water en lucht: turbo</span>
+      <span><kbd>B</kbd></span><span>Slijmblaster, vasthouden blijft schieten</span>
+      <span><kbd>C</kbd></span><span>Wormzweep. Slaat kogels weg en grijpt haken</span>
+      <span><kbd>START</kbd></span><span>Pauze</span>
+    </div>
+    <div class="box keys p">
       <span><kbd>←</kbd> <kbd>→</kbd></span><span>Lopen, zwemmen, vliegen (of A en D)</span>
       <span><kbd>↑</kbd></span><span>Omhoog richten of sturen (of W)</span>
       <span><kbd>Spatie</kbd></span><span>Springen. Vasthouden is zweven. In water en lucht: turbo</span>
@@ -111,8 +130,9 @@ input{font-size:20px;font-weight:700;width:210px;min-height:52px;text-align:cent
   </div>
 </div>
 <div id="touch">
-  <button data-k="left" style="left:12px">Links</button><button data-k="right" style="left:88px">Rechts</button><button data-k="up" style="left:12px;bottom:88px">Op</button><button data-k="down" style="left:88px;bottom:88px">Neer</button>
-  <button data-k="jump" style="right:12px">Spring</button><button data-k="fire" style="right:88px">Schiet</button><button data-k="whip" style="right:50px;bottom:88px">Zweep</button>
+  <div id="dpad" role="group" aria-label="Richtingknoppen"><i data-d="up"><svg viewBox="0 0 24 24"><path d="M12 4 22 19H2z" transform="rotate(0 12 12)"/></svg></i><i data-d="right"><svg viewBox="0 0 24 24"><path d="M12 4 22 19H2z" transform="rotate(90 12 12)"/></svg></i><i data-d="down"><svg viewBox="0 0 24 24"><path d="M12 4 22 19H2z" transform="rotate(180 12 12)"/></svg></i><i data-d="left"><svg viewBox="0 0 24 24"><path d="M12 4 22 19H2z" transform="rotate(270 12 12)"/></svg></i><i></i></div>
+  <div id="abc"><button data-k="whip" aria-label="C, zweep">C</button><button data-k="fire" aria-label="B, schieten">B</button><button data-k="jump" aria-label="A, springen">A</button></div>
+  <button id="bSt">START</button>
 </div>
 
 <script>
@@ -1065,7 +1085,7 @@ function hud() {
 }
 
 /* ========== 15. Schermen, invoer en lus ========== */
-const $ = i => document.getElementById(i), touchy = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
+const $ = i => document.getElementById(i), touchy = matchMedia('(pointer:coarse)').matches;
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); document.body.classList.toggle('play', state === 'play'); $('bPause').style.display = state === 'play' ? '' : 'none'; const b = id && $(id).querySelector('input,.btn'); if (b && !(touchy && b.tagName === 'INPUT')) b.focus({ preventScroll: true }); }
 function listHS(el, mark) { el.textContent = ''; const a = loadHS(); if (!a.length) { const li = document.createElement('li'); li.textContent = 'Nog leeg. Jij bent de eerste.'; el.append(li); } a.forEach((r, i) => { const li = document.createElement('li'), n = document.createElement('span'), s = document.createElement('span'); n.textContent = `${i + 1}. ${r.n}`; s.textContent = fmt(r.s); li.append(n, s); if (r === mark) li.className = 'new'; el.append(li); }); }
 function clearKeys() { for (const k in keys) keys[k] = false; for (const k in pressed) pressed[k] = false; }
@@ -1085,12 +1105,25 @@ const map = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right
 const press = (k, on) => { if (on && !keys[k]) pressed[k] = true; keys[k] = on; };
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey) return; if (e.code === 'KeyM' && !e.repeat) mute(); if ((e.code === 'KeyP' || e.code === 'Escape') && !e.repeat) { if (state === 'play') pause(true); else pause(false); } if (state === 'play' && map[e.code]) { e.preventDefault(); if (!e.repeat) press(map[e.code], true); } });
 addEventListener('keyup', e => { if (map[e.code]) keys[map[e.code]] = false; }); addEventListener('blur', () => { clearKeys(); pause(true); }); document.addEventListener('visibilitychange', () => document.hidden && pause(true)); addEventListener('contextmenu', e => touchy && e.preventDefault());
-if (touchy) $('touch').classList.add('has');
-$('touch').querySelectorAll('button').forEach(b => { const k = b.dataset.k, up = () => { keys[k] = false; b.classList.remove('dn'); }; b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('dn'); press(k, true); }); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); });
+if (touchy) document.body.classList.add('touch');
+const buzz = () => { try { navigator.vibrate && navigator.vibrate(8); } catch { } };
+const mainBtn = () => { const b = document.querySelector('.screen.on .btn'); if (b) b.click(); };
+$('abc').querySelectorAll('button').forEach(b => { const k = b.dataset.k, up = () => { keys[k] = false; b.classList.remove('dn'); }; b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('dn'); buzz(); if (state === 'play') press(k, true); else if (k === 'jump') { audioOn(); mainBtn(); } }); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); });
+$('bSt').addEventListener('click', () => state === 'play' ? pause(true) : mainBtn());
+{ // richtingkruis: je duim mag doorschuiven, schuin drukken geeft twee richtingen
+  const d = $('dpad'), set = (x, y) => { const on = { left: x < -.4, right: x > .4, up: y < -.4, down: y > .4 }; d.querySelectorAll('[data-d]').forEach(i => { const k = i.dataset.d; if (on[k] && !i.classList.contains('dn')) buzz(); i.classList.toggle('dn', on[k]); if (state === 'play') press(k, on[k]); else keys[k] = false; }); };
+  const move = e => { const q = d.getBoundingClientRect(), x = e.clientX - q.left - q.width / 2, y = e.clientY - q.top - q.height / 2, l = hypot(x, y); l < q.width * .1 ? set(0, 0) : set(x / l, y / l); };
+  let id = null; d.addEventListener('pointerdown', e => { e.preventDefault(); id = e.pointerId; d.setPointerCapture(id); move(e); }); d.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); }); for (const t of ['pointerup', 'pointercancel']) d.addEventListener(t, e => { if (e.pointerId === id) { id = null; set(0, 0); } });
+}
 let padWas = {};
 function pad() { const q = navigator.getGamepads && [...navigator.getGamepads()].find(Boolean); if (!q) return; const B = i => q.buttons[i] && q.buttons[i].pressed, now = { left: q.axes[0] < -.4 || B(14), right: q.axes[0] > .4 || B(15), up: q.axes[1] < -.5 || B(12), down: q.axes[1] > .5 || B(13), jump: B(0), fire: B(2) || B(7), whip: B(1) || B(5), start: B(9) }; for (const k in now) if (!!now[k] !== !!padWas[k]) { if (k === 'start') { if (now[k]) state === 'play' ? pause(true) : pause(false); } else if (state === 'play') press(k, now[k]); else if (k === 'jump' && now[k]) { const b = document.querySelector('.screen.on .btn'); b && b.click(); } } padWas = now; }
 function resize() {
-  const vw = innerWidth, vh = innerHeight, tall = vh > vw * .9, h = tall ? min(vh - (touchy ? 190 : 0), max(vw / 1.25, 430)) : vh; $('stage').style.height = h + 'px'; W = clamp(540 * vw / h, 440, 1280); const dpr = min(devicePixelRatio || 1, 2); let s = h / 540 * dpr; if (s * W > 2000) s = 2000 / W; scale = s; cv.width = round(W * s); cv.height = round(540 * s); cv.style.objectFit = 'cover'; const n = clamp(s, .6, 1.7); if (abs(n - cs) > .01) { cs = n; chunks.clear(); cache3.clear(); }
+  let vw = innerWidth, h = innerHeight; const vh = h, tall = vh > vw * .9, st = $('stage').style, at2 = (i, o) => { for (const k of ['left', 'right', 'top']) $(i).style[k] = o[k] === undefined ? 'auto' : o[k] + 'px'; };
+  if (touchy) { // handheld: staand knoppen onder het scherm, liggend ernaast
+    if (tall) { const k = clamp(vw * .4, 132, 190), full = vw; vw -= 28; h = min(vh - k - 100, max(vw / 1.15, 380)); st.left = st.right = st.top = '14px'; const y = 14 + h + (vh - h - 14 - k - 44) / 2; document.body.style.setProperty('--k', k + 'px'); at2('dpad', { left: 18, top: y }); at2('abc', { right: 18, top: y - 6 }); at2('bSt', { left: full / 2 - 42, top: y + k + 2 }); }
+    else { const k = clamp(vw * .17, 126, 170), m = k + 30, full = vw; vw -= m * 2; h = vh - 24; st.left = st.right = m + 'px'; st.top = '12px'; const y = (vh - k) / 2; document.body.style.setProperty('--k', k + 'px'); at2('dpad', { left: 10, top: y }); at2('abc', { right: 10, top: y - 10 }); at2('bSt', { left: full - 10 - k / 2 - 42, top: min(vh - 50, y + k + 16) }); }
+  } else if (tall) h = min(vh, max(vw / 1.25, 430));
+  st.height = h + 'px'; W = clamp(540 * vw / h, 440, 1280); const dpr = min(devicePixelRatio || 1, 2); let s = h / 540 * dpr; if (s * W > 2000) s = 2000 / W; scale = s; cv.width = round(W * s); cv.height = round(540 * s); cv.style.objectFit = 'cover'; const n = clamp(s, .6, 1.7); if (abs(n - cs) > .01) { cs = n; chunks.clear(); cache3.clear(); }
 }
 addEventListener('resize', resize);
 let lastT = 0, acc = 0, slow = .016;
