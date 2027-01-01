@@ -72,6 +72,8 @@ input{font-size:20px;font-weight:700;width:210px;min-height:52px;text-align:cent
 #dpad svg{width:52%;height:52%;fill:#fff3dc}
 #abc button{width:43%;height:43%;font:400 21px "Bowlby One",Impact,sans-serif}
 #abc [data-k=jump]{right:0;top:28%;background:rgba(232,67,46,.5)}#abc [data-k=fire]{left:6%;bottom:0}#abc [data-k=whip]{left:6%;top:0}
+.hap{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;-webkit-tap-highlight-color:transparent}.hapL{position:fixed;left:-99px;top:0;opacity:0;pointer-events:none}
+.hapB{position:absolute;width:43%;height:43%;pointer-events:none}.play .hapB{pointer-events:auto}#abc .hapB[data-k=jump],#abc .hapB[data-k=fire],#abc .hapB[data-k=whip]{background:none}
 #dpad .dn,#abc button.dn{background:rgba(255,210,63,.85);border-color:#fff3dc;color:#3b1020;transform:scale(.94)}#dpad .dn svg{fill:#3b1020}
 .say .row{margin-top:10px}.touch .say{font-size:16px;padding:8px 14px 12px;border-radius:14px}.touch .say p{min-height:0}.touch #story{padding:10px}
 .keys.t,.touch .keys.p{display:none}.touch .keys.t{display:grid}
@@ -1303,17 +1305,22 @@ addEventListener('keyup', e => { if (map[e.code]) keys[map[e.code]] = false; });
 if (touchy) document.body.classList.add('touch');
 { // nooit inzoomen: niet met twee vingers, niet met dubbel tikken
   const no = e => e.cancelable && e.preventDefault(), opt = { passive: false }; for (const t of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) document.addEventListener(t, no, opt);
-  document.addEventListener('touchstart', e => { if (e.touches.length > 1 || !e.target.closest('.screen,#tools')) no(e); }, opt);
-  document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !e.target.closest('.screen')) no(e); }, opt);
+  document.addEventListener('touchstart', e => { if (!e.target.closest('.hap') && (e.touches.length > 1 || !e.target.closest('.screen,#tools'))) no(e); }, opt);
+  document.addEventListener('touchmove', e => { if (!e.target.closest('.hap') && (e.touches.length > 1 || !e.target.closest('.screen'))) no(e); }, opt);
   // en mocht het toch gebeuren: meteen terug naar normaal
   const v = window.visualViewport, m = document.querySelector('meta[name=viewport]'); let busy = 0; v && v.addEventListener('resize', () => { if (v.scale < 1.02 || busy) return; busy = 1; const c = m.content; m.content = c.replace('initial-scale=1,', 'initial-scale=1,minimum-scale=1,'); setTimeout(() => { m.content = c; scrollTo(0, 0); resize(); busy = 0; }, 120); });
 }
-const buzz = () => { try { navigator.vibrate && navigator.vibrate(8); } catch { } };
-$('abc').querySelectorAll('button').forEach(b => { const k = b.dataset.k, up = () => { keys[k] = false; b.classList.remove('dn'); }; b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('dn'); buzz(); if (state === 'play') press(k, true); }); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up); });
+// Voelbare tik. Android: trilmotor. iPhone kent alleen de tik van een echte iOS-schakelaar: tot iOS 26.4 mag een script die omzetten,
+// daarna telt alleen een echte vinger. Daarom ligt er ook een onzichtbare schakelaar over elke knop en over het pijltjeskruis.
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+const mkSwitch = (to, cls) => { const q = document.createElement('input'); q.type = 'checkbox'; q.setAttribute('switch', ''); q.className = cls; q.tabIndex = -1; q.setAttribute('aria-hidden', 'true'); to.append(q); return q; };
+let hapL = null; if (touchy && IOS && !navigator.vibrate) { hapL = document.createElement('label'); hapL.className = 'hapL'; hapL.setAttribute('aria-hidden', 'true'); mkSwitch(hapL, ''); document.body.append(hapL); mkSwitch($('dpad'), 'hap'); for (const b of $('abc').querySelectorAll('button')) { const d = document.createElement('div'); d.className = 'hapB'; d.dataset.k = b.dataset.k; b.after(d); mkSwitch(d, 'hap'); } }
+const buzz = (ms = 10) => { try { if (navigator.vibrate) navigator.vibrate(ms); else if (hapL) hapL.click(); } catch { } };
+$('abc').querySelectorAll('button').forEach(b => { const k = b.dataset.k, up = () => { keys[k] = false; b.classList.remove('dn'); }; for (const el of [b, $('abc').querySelector(`.hapB[data-k=${k}]`)]) { if (!el) continue; el.addEventListener('pointerdown', e => { if (el === b) { e.preventDefault(); b.setPointerCapture(e.pointerId); } b.classList.add('dn'); buzz(); if (state === 'play') press(k, true); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(t, up); } });
 { // richtingkruis: je duim mag doorschuiven, schuin drukken geeft twee richtingen
   const d = $('dpad'), set = (x, y) => { const on = { left: x < -.4, right: x > .4, up: y < -.4, down: y > .4 }; d.querySelectorAll('[data-d]').forEach(i => { const k = i.dataset.d; if (on[k] && !i.classList.contains('dn')) buzz(); i.classList.toggle('dn', on[k]); if (state === 'play') press(k, on[k]); else keys[k] = false; }); };
   const move = e => { const q = d.getBoundingClientRect(), x = e.clientX - q.left - q.width / 2, y = e.clientY - q.top - q.height / 2, l = hypot(x, y); l < q.width * .1 ? set(0, 0) : set(x / l, y / l); };
-  let id = null; d.addEventListener('pointerdown', e => { e.preventDefault(); id = e.pointerId; d.setPointerCapture(id); move(e); }); d.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) d.addEventListener(t, e => { if (e.pointerId === id) { id = null; set(0, 0); } });
+  let id = null; d.addEventListener('pointerdown', e => { id = e.pointerId; if (!e.target.closest('.hap')) { e.preventDefault(); d.setPointerCapture(id); } move(e); }); d.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) d.addEventListener(t, e => { if (e.pointerId === id) { id = null; set(0, 0); } });
 }
 let padWas = {};
 function pad() { const q = navigator.getGamepads && [...navigator.getGamepads()].find(Boolean); if (!q) return; const B = i => q.buttons[i] && q.buttons[i].pressed, now = { left: q.axes[0] < -.4 || B(14), right: q.axes[0] > .4 || B(15), up: q.axes[1] < -.5 || B(12), down: q.axes[1] > .5 || B(13), jump: B(0), fire: B(2) || B(7), whip: B(1) || B(5), start: B(9) }; for (const k in now) if (!!now[k] !== !!padWas[k]) { if (k === 'start') { if (now[k]) state === 'play' ? pause(true) : pause(false); } else if (state === 'play') press(k, now[k]); else if (k === 'jump' && now[k]) { const b = document.querySelector('.screen.on .btn'); b && b.click(); } } padWas = now; }
